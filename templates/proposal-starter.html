@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>[CLIENT NAME]: [PROJECT] Proposal || 561 Media</title>
+  <link rel="stylesheet" href="https://use.typekit.net/vmt1ngp.css">
+  <style>
+/* ==================== sticker.css (inlined; rounded shapes removed) ==================== */
+/* 561 Media - "Option B" sticker-collage design kit.
+ * Ported from ~/561-media-agents/output/social-designs/ai-audit/build-stickers.mjs.
+ * Drop-in, framework-agnostic. Pair with the Typekit kit for Obviously Narrow:
+ *   <link rel="stylesheet" href="https://use.typekit.net/vmt1ngp.css">
+ * Then use .graph-paper backgrounds, .stk die-cut stickers, .sk-headline / .sk-accent type.
+ */
+
+:root {
+  --sk-navy: #1a3648;
+  --sk-orange: #ec6a2a;
+  --sk-amber: #ff8400;
+  --sk-sky: #54baf8;
+  --sk-blue: #2d6b97;
+  --sk-cobalt: #2540ff;
+  --sk-lime: #c2f53f;
+  --sk-cream: #f1f1e6;
+  --sk-disp: "obviously-narrow", "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+/* ---- Background: cream + graph-paper grid ---- */
+.graph-paper {
+  background-color: var(--sk-cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26, 54, 72, 0.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(26, 54, 72, 0.05) 0 1px, transparent 1px 46px);
+}
+/* Same grid as an overlay you can drop on any colored surface */
+.graph-grid {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26, 54, 72, 0.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(26, 54, 72, 0.05) 0 1px, transparent 1px 46px);
+}
+/* On dark surfaces, use a light grid */
+.graph-grid-light {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 46px);
+}
+
+/* ---- Typography ---- */
+.sk-headline {
+  font-family: var(--sk-disp);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.sk-accent {
+  font-family: var(--sk-disp);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--sk-cobalt);
+}
+.sk-kicker {
+  font-family: var(--sk-disp);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---- Die-cut stickers ---- */
+.stk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  font-family: var(--sk-disp);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+  border: 5px solid #fff;
+  box-shadow: 0 12px 28px rgba(26, 54, 72, 0.24);
+}
+/* Larger 7px border for big print/social contexts */
+.stk-thick { border-width: 7px; }
+
+/* .pill / .tag / .oval intentionally omitted: rounded shapes are deprecated
+   in the v2 dossier standard. Use .stk.dz-square (dossier.css). */
+
+
+.stk-navy { background: var(--sk-navy); }
+.stk-orange { background: var(--sk-orange); }
+.stk-amber { background: var(--sk-amber); }
+.stk-cobalt { background: var(--sk-cobalt); }
+.stk-blue { background: var(--sk-blue); }
+.stk-sky { background: var(--sk-sky); color: var(--sk-navy); }
+.stk-lime { background: var(--sk-lime); color: var(--sk-navy); }
+.stk-white { background: #fff; color: var(--sk-navy); }
+
+/* Natural hand-placed tilt helpers */
+.tilt-l { transform: rotate(-7deg); }
+.tilt-r { transform: rotate(7deg); }
+.tilt-l2 { transform: rotate(-10deg); }
+.tilt-r2 { transform: rotate(10deg); }
+
+/* ---- Footer rule (CTA left, orange URL right) ---- */
+.sk-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--sk-disp);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-top: 2px solid var(--sk-navy);
+  padding-top: 16px;
+}
+.sk-foot .sk-url { color: var(--sk-orange); }
+
+/* ==================== dossier.css (inlined) ==================== */
+/* 561 Media - Dossier layer (v2, approved 7/14/2026 - the house standard).
+ * Extracted from the 561 Signal Report (~/561-signal-report/build.py), the
+ * design Michael approved with "everything should look this good."
+ *
+ * This layer sits ON TOP of sticker.css. Load order:
+ *   <link rel="stylesheet" href="https://use.typekit.net/vmt1ngp.css">
+ *   <link rel="stylesheet" href="sticker.css">
+ *   <link rel="stylesheet" href="dossier.css">
+ *
+ * It reuses sticker.css tokens (--sk-*), .graph-paper / .graph-grid-light,
+ * .sk-headline / .sk-accent, .stk color classes, and .sk-foot. Everything
+ * new is prefixed dz- so the two files can never collide.
+ *
+ * Pair with dossier-reveal.js for scroll reveals (optional; pages stay fully
+ * readable with JS off and print cleanly to PDF).
+ *
+ * Companion markup (doodle arrows, squiggle, tape corners, card skeletons):
+ * dossier-snippets.html in this directory.
+ *
+ * HARD RULES (see README "Dossier layer" section):
+ *   - Square corners only. This layer force-flattens any sticker shape.
+ *   - No uppercase micro-labels above content. Hierarchy comes from bold
+ *     inline lead-ins ("The work:", "Why now:") inside running text.
+ *   - Alternate cream and navy full-bleed bands so scrolling has rhythm.
+ *   - No em dashes, no eyebrows/kickers, no Inter/Roboto.
+ */
+
+:root {
+  --dz-body: "acumin-pro", "Helvetica Neue", Arial, sans-serif;
+  --dz-rule: rgba(26, 54, 72, 0.3);        /* thin rules on cream */
+  --dz-rule-light: rgba(241, 241, 230, 0.32); /* thin rules on navy */
+}
+
+/* ---- Page scaffold ----
+ * <body class="dz-page graph-paper"> for the cream graph-paper document.
+ * .dz-band sections alternate to navy; pair them with .graph-grid-light. */
+.dz-page { margin: 0; color: var(--sk-navy); font-family: var(--dz-body); font-weight: 400; font-size: 17px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+.dz-page *, .dz-page *::before, .dz-page *::after { box-sizing: border-box; }
+.dz-page h1, .dz-page h2, .dz-page h3, .dz-page p, .dz-page ul, .dz-page ol, .dz-page blockquote, .dz-page figure { margin: 0; padding: 0; }
+.dz-page a { color: var(--sk-cobalt); }
+/* Sticker anchors keep sticker ink (the scoped rule above would win otherwise) */
+.dz-page a.stk { color: #fff; }
+.dz-page a.stk-lime, .dz-page a.stk-sky, .dz-page a.stk-white, .dz-page a.stk-cream { color: var(--sk-navy); }
+
+.dz-wrap { max-width: 1240px; margin: 0 auto; padding: 0 44px; }
+.dz-section { padding: 104px 0; }
+@media (max-width: 760px) { .dz-section { padding: 60px 0; } .dz-wrap { padding: 0 20px; } }
+
+/* ---- Full-bleed band rhythm ----
+ * Cream (.graph-paper on the page) alternates with navy bands. Always pair:
+ *   <section class="dz-section dz-band graph-grid-light"> ... </section>
+ * Never two same-color bands in a row; the scroll needs rhythm. */
+.dz-band { background-color: var(--sk-navy); color: var(--sk-cream); }
+.dz-band a { color: var(--sk-cream); }
+
+/* ---- Square die-cut sticker shape (the only permitted shape) ----
+ * Use with sticker.css color classes: <span class="stk dz-square stk-navy">.
+ * sticker.css .pill / .tag / .oval are deprecated (rounded = banned). */
+.stk.dz-square { border-radius: 0; padding: 16px 24px; line-height: 1.05; }
+/* Cream sticker (stat stickers on navy bands); complements sticker.css colors */
+.stk-cream { background: var(--sk-cream); color: var(--sk-navy); }
+/* Enforcement: under a dossier page nothing keeps a radius, even reused
+ * legacy markup. Square corners only, everywhere. */
+.dz-page .stk, .dz-page .stk.pill, .dz-page .stk.tag, .dz-page .stk.oval { border-radius: 0; }
+
+/* Dossier tilt tuning: the v2 standard uses subtler, hand-placed angles
+ * than the social-post kit, so sticker.css tilt helpers are re-tuned here. */
+.dz-page .tilt-l { transform: rotate(-6deg); }
+.dz-page .tilt-r { transform: rotate(5deg); }
+.dz-page .tilt-l2 { transform: rotate(-3.5deg); }
+.dz-page .tilt-r2 { transform: rotate(7deg); }
+
+/* ---- Tape label (torn edge, square, translucent) ---- */
+.dz-tape {
+  display: inline-block; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--sk-navy); background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 5px 12px rgba(26, 54, 72, 0.16); padding: 10px 26px;
+  clip-path: polygon(1.5% 0, 98.5% 5%, 100% 86%, 97% 100%, 2.5% 95%, 0 14%);
+}
+
+/* ---- Score / value stamp (tilted stamped sticker, never a numeral in a box) ---- */
+.dz-stamp {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; flex: none; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  width: 124px; height: 124px; color: #fff; background: var(--sk-cobalt); border: 5px solid #fff;
+  box-shadow: 0 14px 30px rgba(26, 54, 72, 0.26), inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+.dz-stamp b { font-size: 56px; line-height: 0.85; }
+.dz-stamp span { font-size: 12.5px; letter-spacing: 0.08em; }
+.dz-stamp-lime { background: var(--sk-lime); color: var(--sk-navy); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(26, 54, 72, 0.35); }
+@media (max-width: 860px) {
+  .dz-stamp { width: 96px; height: 96px; border-width: 4px; }
+  .dz-stamp b { font-size: 42px; }
+  .dz-stamp span { font-size: 11px; }
+}
+
+/* ---- Outlined display-scale numerals (section numbers, ghosts, list ranks) ---- */
+.dz-sec-row { display: flex; align-items: flex-end; gap: 26px; border-top: 3px solid currentColor; padding-top: 26px; margin-bottom: 56px; }
+.dz-sec-num {
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.78;
+  font-size: clamp(4.4rem, 8.5vw, 7.5rem);
+  color: transparent; -webkit-text-stroke: 2.5px rgba(26, 54, 72, 0.55);
+}
+.dz-sec-row-light .dz-sec-num { -webkit-text-stroke: 2.5px rgba(241, 241, 230, 0.6); }
+.dz-sec-head {
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.88; letter-spacing: -0.005em;
+  text-transform: uppercase; font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+}
+@media (max-width: 600px) { .dz-sec-row { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 36px; } }
+
+/* ---- Running body type ----
+ * .dz-lead is the workhorse paragraph. Hierarchy convention: bold inline
+ * lead-ins ("<strong>The evidence:</strong> ...") INSIDE the paragraph.
+ * Never an uppercase micro-label floated above the copy. */
+.dz-lead { margin-top: 16px; font-size: 16.5px; }
+.dz-lead strong { font-weight: 700; }
+.dz-body-lg { font-size: 18px; line-height: 1.6; }
+.dz-source-link { font-weight: 700; text-decoration-thickness: 2px; word-break: break-word; }
+
+/* Meta row: the one permitted condensed-caps line (type / source / date),
+ * always BELOW its title, separated by slashes. Not a label. */
+.dz-meta { font-family: var(--sk-disp); font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 10px; }
+.dz-meta-sep { margin: 0 10px; opacity: 0.45; }
+.dz-meta-light { color: rgba(241, 241, 230, 0.82); }
+
+/* ---- Display-scale statement (the verdict pattern) ----
+ * One big set sentence, with the key phrase wrapped in .dz-chip. */
+.dz-verdict { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; line-height: 1.12; font-size: clamp(2.1rem, 4.4vw, 3.6rem); max-width: 1160px; }
+/* Cobalt-italic-on-cream highlight chip; box-decoration-break keeps the
+ * cream slab wrapping cleanly across line breaks. */
+.dz-chip { font-style: italic; color: var(--sk-cobalt); background: var(--sk-cream); padding: 0 0.16em; text-transform: uppercase; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Stat sticker row that follows a verdict */
+.dz-stat-row { display: flex; align-items: flex-end; gap: 12px; margin-top: 64px; flex-wrap: wrap; }
+.dz-stat-arrow { color: var(--sk-lime); transform: rotate(24deg); margin: 0 6px -10px 0; }
+.dz-stat-stickers { display: flex; gap: 48px; flex-wrap: wrap; align-items: center; }
+.dz-stat-stk { flex-direction: column; gap: 6px; padding: 22px 32px; font-size: 16px; }
+.dz-stat-stk b { display: block; font-size: 58px; line-height: 0.9; }
+.dz-stat-stk b.dz-stat-sm { font-size: 30px; line-height: 1; max-width: 210px; }
+@media (max-width: 760px) { .dz-stat-stickers { gap: 30px; } .dz-stat-arrow { display: none; } }
+
+/* ---- Doodle SVG sizing (markup lives in dossier-snippets.html) ---- */
+.dz-doodle { display: block; width: 150px; height: 96px; }
+.dz-squiggle { display: block; width: 100%; height: 12px; }
+
+/* ---- Collage cover ---- */
+.dz-cover { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 44px 44px 48px; overflow: hidden; }
+@media (max-width: 760px) { .dz-cover { padding: 28px 20px 32px; } }
+.dz-cover-top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; }
+.dz-cover-brand { font-size: 26px; letter-spacing: 0.02em; }
+.dz-cover-doc { font-size: 16px; letter-spacing: 0.08em; }
+.dz-cover-main { position: relative; flex: 1; padding: 64px 0 40px; }
+/* Giant outline numeral behind the headline (target count, deliverable
+ * count, the year: any number that sells the document). */
+.dz-cover-ghost {
+  position: absolute; top: -6%; right: -3%; z-index: 0; pointer-events: none;
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.78;
+  font-size: clamp(15rem, 30vw, 27rem); transform: rotate(5deg);
+  color: transparent; -webkit-text-stroke: 3px rgba(26, 54, 72, 0.24);
+}
+.dz-cover-h1 { position: relative; z-index: 1; font-size: clamp(4.6rem, 12vw, 11rem); color: var(--sk-navy); }
+.dz-cover-line { position: relative; z-index: 1; font-size: clamp(1.8rem, 3.8vw, 3rem); margin-top: 18px; text-transform: none; }
+.dz-cover-squiggle { color: var(--sk-orange); max-width: 420px; margin-top: 6px; }
+.dz-cover-arrow { position: absolute; z-index: 1; left: 43%; top: 22%; color: var(--sk-cobalt); transform: rotate(-12deg); }
+.dz-cover-arrow-2 { position: absolute; z-index: 1; right: 26%; bottom: 0; color: var(--sk-orange); transform: rotate(28deg); }
+/* Sticker cluster: 4-6 tilted stickers / tape labels, hand-scattered.
+ * Children auto-offset by position; order them tape/sticker alternating. */
+.dz-cluster { position: absolute; z-index: 2; right: 0; top: 35%; width: min(520px, 44vw); display: flex; flex-direction: column; align-items: flex-start; }
+.dz-cluster .dz-tape { font-size: 18px; }
+.dz-cluster .stk { font-size: 25px; }
+.dz-cluster > *:nth-child(1) { margin-left: 6%; }
+.dz-cluster > *:nth-child(2) { margin-left: 36%; margin-top: -16px; }
+.dz-cluster > *:nth-child(3) { margin-left: 0; margin-top: 14px; }
+.dz-cluster > *:nth-child(4) { margin-left: 42%; margin-top: -20px; }
+.dz-cluster > *:nth-child(5) { margin-left: 14%; margin-top: 16px; }
+.dz-prepared { position: relative; z-index: 1; margin-top: 56px; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 19px; letter-spacing: 0.05em; }
+.dz-prepared .sk-accent { text-transform: none; font-size: 1.25em; margin-left: 6px; }
+@media (max-width: 900px) {
+  .dz-cover { min-height: 0; }
+  .dz-cover-ghost { font-size: 11rem; top: 0; right: -4%; }
+  .dz-cover-arrow, .dz-cover-arrow-2 { display: none; }
+  .dz-cluster { position: static; width: 100%; margin-top: 40px; flex-direction: row; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .dz-cluster > * { margin: 0 !important; }
+}
+
+/* ---- Editorial spread card ----
+ * Not stacked text: ghosted rank numeral behind, display-scale title,
+ * tilted stamp, one compact dimension strip, then columns. Hybrid rule:
+ * at most ONE tape/sticker note per card; most cards have none. */
+.dz-cards { display: flex; flex-direction: column; gap: 72px; }
+.dz-card { position: relative; background: #fff; border: 2px solid var(--sk-navy); padding: 46px 52px 42px; box-shadow: 0 18px 44px rgba(26, 54, 72, 0.12); }
+.dz-card-ghost {
+  position: absolute; top: -22px; right: 150px; z-index: 0; pointer-events: none;
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.8; font-size: 290px;
+  color: transparent; -webkit-text-stroke: 2px rgba(26, 54, 72, 0.17);
+}
+.dz-card-note { position: absolute; top: -20px; left: 52px; z-index: 3; font-size: 17px; }
+.dz-card .dz-stamp { margin-top: -78px; margin-right: 6px; }
+.dz-card-head { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.dz-card-head-copy { max-width: 72%; }
+.dz-card-title { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; line-height: 0.9; font-size: clamp(2.4rem, 4vw, 3.4rem); }
+.dz-card-cols { position: relative; z-index: 1; display: grid; grid-template-columns: 8fr 4fr; gap: 48px; margin-top: 26px; }
+.dz-card-main > .dz-body-lg:first-child, .dz-card-main > .dz-lead:first-child { margin-top: 0; }
+.dz-card-rail { border-left: 1px solid var(--dz-rule); padding-left: 34px; }
+.dz-card-rail .dz-lead:first-child { margin-top: 0; }
+@media (max-width: 860px) {
+  .dz-card { padding: 28px 22px; }
+  .dz-card-ghost { font-size: 130px; right: 8px; }
+  .dz-card .dz-stamp { margin-top: -52px; }
+  .dz-card-head { gap: 14px; }
+  .dz-card-head-copy { max-width: calc(100% - 112px); }
+  .dz-card-cols { grid-template-columns: 1fr; gap: 8px; }
+  .dz-card-rail { border-left: 0; padding-left: 0; margin-top: 14px; }
+  .dz-card-note { left: 16px; }
+}
+
+/* ---- Compact dimension-squares strip (scores, ratings, checklists) ---- */
+.dz-dim-strip { display: flex; flex-wrap: wrap; gap: 10px 34px; border-top: 1px solid var(--dz-rule); border-bottom: 1px solid var(--dz-rule); padding: 13px 0; margin-top: 26px; }
+.dz-dim { display: inline-flex; align-items: center; gap: 9px; }
+.dz-dim b { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 0.05em; }
+.dz-sqs { display: inline-flex; gap: 3px; }
+.dz-sq { width: 11px; height: 11px; border: 1.5px solid var(--sk-navy); display: inline-block; }
+.dz-sq.on { background: var(--sk-cobalt); border-color: var(--sk-cobalt); }
+.dz-dim-light { border-color: rgba(241, 241, 230, 0.35); }
+.dz-dim-light .dz-sq { border-color: var(--sk-cream); }
+.dz-dim-light .dz-sq.on { background: var(--sk-lime); border-color: var(--sk-lime); }
+
+/* ---- Taped note panel (visible tape corners, slight tilt) ---- */
+.dz-note { position: relative; background: #fff; color: var(--sk-navy); border: 1px solid rgba(26, 54, 72, 0.5); padding: 34px 38px 30px; box-shadow: 0 16px 36px rgba(26, 54, 72, 0.18); margin-top: 44px; transform: rotate(-0.7deg); }
+.dz-note-tape { position: absolute; width: 104px; height: 32px; background: rgba(241, 241, 230, 0.92); box-shadow: 0 4px 9px rgba(26, 54, 72, 0.22); clip-path: polygon(2% 0, 98% 6%, 100% 84%, 97% 100%, 3% 94%, 0 16%); }
+.dz-note-tape-l { top: -15px; left: -26px; transform: rotate(-36deg); }
+.dz-note-tape-r { top: -15px; right: -26px; transform: rotate(36deg); }
+.dz-note-lead { display: block; font-size: 1.45rem; margin-bottom: 10px; text-transform: none; }
+.dz-note p { font-size: 17px; line-height: 1.6; }
+/* Optional smart quotes around the note body */
+.dz-note-quoted::before { content: "\201C"; font-family: var(--sk-disp); font-weight: 700; color: var(--sk-cobalt); margin-right: 2px; }
+.dz-note-quoted::after { content: "\201D"; font-family: var(--sk-disp); font-weight: 700; color: var(--sk-cobalt); margin-left: 2px; }
+
+/* ---- Numbered editorial list (patterns / deliverables; designed for navy bands) ---- */
+.dz-patterns { list-style: none; }
+.dz-pattern { display: grid; grid-template-columns: 150px 1fr 190px; gap: 36px; align-items: center; padding: 36px 0; border-top: 1px solid var(--dz-rule-light); }
+.dz-pattern:last-child { border-bottom: 1px solid var(--dz-rule-light); }
+@media (max-width: 760px) { .dz-pattern { grid-template-columns: 80px 1fr; gap: 16px; } .dz-pattern-count { grid-column: 2; text-align: left; } }
+.dz-pattern-num {
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.8; font-size: clamp(4rem, 7vw, 6.4rem);
+  color: transparent; -webkit-text-stroke: 2px rgba(241, 241, 230, 0.5);
+}
+.dz-pattern-copy h3 { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1; }
+.dz-pattern-copy p { margin-top: 8px; font-size: 16.5px; max-width: 640px; }
+.dz-pattern-count { text-align: right; }
+.dz-pattern-count strong { font-family: var(--sk-disp); font-weight: 700; font-size: clamp(3rem, 5vw, 4.4rem); line-height: 0.85; color: var(--sk-lime); display: block; }
+.dz-pattern-count span { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 0.06em; opacity: 0.85; }
+
+/* ---- Day / week strip (timelines, plans) ---- */
+.dz-strip-angle { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.04; max-width: 980px; margin-bottom: 48px; }
+.dz-day-strip { display: grid; grid-template-columns: repeat(7, 1fr); }
+.dz-day-strip-5 { grid-template-columns: repeat(5, 1fr); }
+.dz-day-strip-6 { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 900px) { .dz-day-strip, .dz-day-strip-5, .dz-day-strip-6 { grid-template-columns: 1fr; } }
+.dz-day-cell { border-top: 3px solid var(--sk-navy); border-left: 1px solid var(--dz-rule); padding: 16px 14px 0; min-height: 190px; }
+.dz-day-cell:first-child { border-left: 0; }
+@media (max-width: 900px) { .dz-day-cell { border-left: 0; min-height: 0; padding-bottom: 16px; } }
+.dz-day-label { display: block; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 1.7rem; line-height: 0.9; margin-bottom: 10px; }
+.dz-day-cell p { font-size: 14px; line-height: 1.5; }
+/* Light variant when the strip sits on a navy band */
+.dz-band .dz-day-cell { border-top-color: var(--sk-cream); border-left-color: var(--dz-rule-light); }
+.dz-strip-foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; margin-top: 52px; border-top: 1px solid var(--dz-rule); padding-top: 26px; }
+.dz-band .dz-strip-foot { border-top-color: var(--dz-rule-light); }
+@media (max-width: 760px) { .dz-strip-foot { grid-template-columns: 1fr; gap: 6px; } }
+.dz-strip-foot .dz-lead { margin-top: 0; font-size: 15.5px; }
+
+/* ---- Thin-ruled list (clean sections: pricing rows, methodology, terms) ---- */
+.dz-rule-list { list-style: none; }
+.dz-rule-list li { padding: 13px 0; border-top: 1px solid var(--dz-rule); }
+.dz-rule-list li:first-child { border-top: 0; padding-top: 0; }
+.dz-band .dz-rule-list li { border-top-color: var(--dz-rule-light); }
+/* Pricing row: description left, figure right; keep it CLEAN (hybrid rule) */
+.dz-price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.dz-price-row b { font-family: var(--sk-disp); font-weight: 700; font-size: 1.5rem; white-space: nowrap; }
+.dz-price-total { border-top: 3px solid var(--sk-navy) !important; }
+.dz-price-total b { font-size: 2.2rem; color: var(--sk-cobalt); }
+
+/* ---- Vertical running edge label (dossier furniture) ---- */
+.dz-edge-label {
+  position: fixed; left: 10px; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  font-size: 13px; letter-spacing: 0.22em;
+  color: var(--sk-cream); opacity: 0.38; mix-blend-mode: difference;
+  pointer-events: none; z-index: 40; white-space: nowrap;
+}
+@media (max-width: 1120px) { .dz-edge-label { display: none; } }
+
+/* ---- Close / CTA ---- */
+.dz-close-cta { display: flex; justify-content: space-between; align-items: center; gap: 44px; flex-wrap: wrap; margin-bottom: 72px; }
+.dz-close-head { font-size: clamp(2.8rem, 6.4vw, 5.4rem); }
+.dz-close-squiggle { color: var(--sk-orange); max-width: 360px; margin-top: 10px; }
+.dz-cta { font-size: 24px; text-decoration: none; padding: 26px 38px; }
+
+/* ---- Footer rule (extends sticker.css .sk-foot; use class="sk-foot dz-foot") ---- */
+.dz-foot { gap: 16px; border-top-width: 3px; padding-top: 18px; font-size: 17px; }
+.dz-foot .sk-url { text-decoration: none; }
+.dz-foot a { color: inherit; }
+
+/* ---- Motion (JS-gated via dossier-reveal.js, reduced-motion safe) ----
+ * dossier-reveal.js adds .js to <html> is NOT its job; add this in <head>:
+ *   <script>document.documentElement.classList.add('js');</script>
+ * so pages with JS off never hide content. */
+html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.32s ease-out, transform 0.32s ease-out; }
+html.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---- Print (letter, exact color, sane breaks) ---- */
+@page { size: letter; margin: 12mm; }
+@media print {
+  .dz-page { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .dz-section { padding: 40px 0; }
+  .dz-edge-label { display: none; }
+  .dz-cover { min-height: 0; padding: 24px 0 40px; page-break-after: always; }
+  .dz-cover-ghost { font-size: 11rem; }
+  .dz-cluster { position: static; width: 100%; margin-top: 32px; flex-direction: row; flex-wrap: wrap; gap: 18px; }
+  .dz-cluster > * { margin: 0 !important; }
+  .dz-cover-arrow, .dz-cover-arrow-2 { display: none; }
+  .dz-break-before { break-before: page; }
+  .dz-pattern, .dz-day-cell, .dz-note, .dz-card-head, .dz-dim-strip, .dz-price-row { break-inside: avoid; }
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+  .dz-page .stk, .dz-stamp, .dz-note, .dz-tape { box-shadow: none; }
+  .dz-card .dz-stamp { margin-top: 0; }
+  .dz-card-ghost, .dz-cover-ghost, .dz-sec-num, .dz-pattern-num { -webkit-text-stroke-width: 1px; }
+  .dz-page a { text-decoration: none; }
+  .dz-source-link { text-decoration: underline; }
+}
+
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="dz-page graph-paper">
+
+  <div class="dz-edge-label" aria-hidden="true">561 Media Proposal / [CLIENT NAME] / [DATE]</div>
+
+  <!-- 1. Collage cover -->
+  <header class="dz-cover dz-wrap">
+    <div class="dz-cover-top">
+      <div class="dz-cover-brand">561 Media</div>
+      <div class="dz-cover-doc">Project proposal</div>
+    </div>
+    <div class="dz-cover-main">
+      <!-- Ghost numeral: the deliverable count. Keep it a real number. -->
+      <div class="dz-cover-ghost" aria-hidden="true">06</div>
+      <h1 class="sk-headline dz-cover-h1">The<br>Proposal</h1>
+      <p class="sk-accent dz-cover-line">[PROJECT] for [CLIENT NAME]</p>
+      <div class="dz-cover-squiggle">
+        <svg class="dz-squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 2, 52 11, 80 6 S 134 3, 162 8 S 204 4, 218 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="dz-cover-arrow" aria-hidden="true">
+        <svg class="dz-doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M8 12 C 52 52, 96 30, 138 84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M112 82 L 140 87 L 134 58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="dz-cover-arrow-2" aria-hidden="true">
+        <svg class="dz-doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M8 12 C 52 52, 96 30, 138 84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M112 82 L 140 87 L 134 58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="dz-cluster">
+        <span class="stk dz-square stk-navy tilt-l">[CLIENT NAME]</span>
+        <span class="stk dz-square stk-cobalt tilt-r2">06 deliverables</span>
+        <span class="dz-tape tilt-l2">Scope attached</span>
+        <span class="stk dz-square stk-orange tilt-l">6-week build</span>
+        <span class="dz-tape tilt-r">[DATE]</span>
+      </div>
+      <p class="dz-prepared">Prepared for <span class="sk-accent">[FIRST LAST], [TITLE]</span></p>
+    </div>
+    <div class="sk-foot dz-foot">
+      <span>[PROJECT] proposal</span>
+      <a class="sk-url" href="https://561media.com">561media.com</a>
+    </div>
+  </header>
+
+  <!-- 2. The opportunity (navy band, verdict pattern) -->
+  <section class="dz-section dz-band graph-grid-light">
+    <div class="dz-wrap">
+      <header class="dz-sec-row dz-sec-row-light">
+        <span class="dz-sec-num" aria-hidden="true">01</span>
+        <h2 class="dz-sec-head">Why this, why now</h2>
+      </header>
+      <p class="dz-verdict">[CLIENT NAME] is sitting on demand the current [SITE / FUNNEL / BRAND] can't convert. <em class="dz-chip">This engagement closes that gap in six weeks.</em></p>
+      <div class="dz-stat-row">
+        <span class="dz-stat-arrow" aria-hidden="true">
+          <svg class="dz-doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M8 12 C 52 52, 96 30, 138 84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M112 82 L 140 87 L 134 58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="dz-stat-stickers">
+          <span class="stk dz-square stk-cream dz-stat-stk tilt-l"><b>06</b>deliverables</span>
+          <span class="stk dz-square stk-cobalt dz-stat-stk tilt-r"><b>06</b>weeks to launch</span>
+          <span class="stk dz-square stk-orange dz-stat-stk tilt-l2"><b class="dz-stat-sm">[MONTH]</b>go-live window</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Scope of work (cream, editorial spread cards) -->
+  <section class="dz-section">
+    <div class="dz-wrap">
+      <header class="dz-sec-row">
+        <span class="dz-sec-num" aria-hidden="true">02</span>
+        <h2 class="dz-sec-head">The scope of work</h2>
+      </header>
+      <div class="dz-cards">
+
+        <article class="dz-card reveal">
+          <div class="dz-card-ghost" aria-hidden="true">01</div>
+          <span class="dz-tape dz-card-note tilt-l2">Core of the engagement</span>
+          <div class="dz-card-head">
+            <div class="dz-card-head-copy">
+              <h3 class="dz-card-title">[Workstream one: strategy and design]</h3>
+              <p class="dz-meta"><span>Workstream</span><span class="dz-meta-sep">/</span><span>Weeks 1&ndash;2</span><span class="dz-meta-sep">/</span><span>[OWNER]</span></p>
+            </div>
+            <div class="dz-stamp tilt-r"><b>W1</b><span>kicks off</span></div>
+          </div>
+          <div class="dz-dim-strip">
+            <span class="dz-dim" role="img" aria-label="Strategy 5 of 5"><b>Strategy</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Design 4 of 5"><b>Design</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Build 1 of 5"><b>Build</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Content 3 of 5"><b>Content</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Launch 0 of 5"><b>Launch</b><span class="dz-sqs"><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+          </div>
+          <div class="dz-card-cols">
+            <div class="dz-card-main">
+              <p class="dz-body-lg">[Two or three sentences that frame this workstream as the answer to a specific problem the client already feels. Name the problem in their words, then the move.]</p>
+              <p class="dz-lead"><strong>The work:</strong> [Discovery session, competitive teardown, sitemap and messaging architecture, full design direction locked with you before a single line of build.]</p>
+              <p class="dz-lead"><strong>The outcome:</strong> [A signed-off design system and page-by-page direction, so the build phase is execution, not debate.]</p>
+            </div>
+            <aside class="dz-card-rail">
+              <p class="dz-lead"><strong>You get:</strong> [Design brief, moodboard, homepage and key-page comps.]</p>
+              <p class="dz-lead"><strong>We need from you:</strong> [One 60-minute kickoff and 48-hour feedback turns.]</p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="dz-card reveal">
+          <div class="dz-card-ghost" aria-hidden="true">02</div>
+          <div class="dz-card-head">
+            <div class="dz-card-head-copy">
+              <h3 class="dz-card-title">[Workstream two: the build]</h3>
+              <p class="dz-meta"><span>Workstream</span><span class="dz-meta-sep">/</span><span>Weeks 3&ndash;5</span><span class="dz-meta-sep">/</span><span>[OWNER]</span></p>
+            </div>
+            <div class="dz-stamp tilt-l"><b>W3</b><span>kicks off</span></div>
+          </div>
+          <div class="dz-dim-strip">
+            <span class="dz-dim" role="img" aria-label="Strategy 1 of 5"><b>Strategy</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Design 2 of 5"><b>Design</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Build 5 of 5"><b>Build</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Content 4 of 5"><b>Content</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Launch 2 of 5"><b>Launch</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+          </div>
+          <div class="dz-card-cols">
+            <div class="dz-card-main">
+              <p class="dz-body-lg">[Frame the build: what gets made, on what stack, and why that stack serves the client's goal rather than our convenience.]</p>
+              <p class="dz-lead"><strong>The work:</strong> [Full development of every approved page, responsive down to mobile, forms wired to your inbox, analytics installed, redirects mapped.]</p>
+              <p class="dz-lead"><strong>The outcome:</strong> [A staging link you can click through by the end of week 4, with a running punch list you can add to.]</p>
+            </div>
+            <aside class="dz-card-rail">
+              <p class="dz-lead"><strong>You get:</strong> [Weekly staging reviews, every page built to comp.]</p>
+              <p class="dz-lead"><strong>We need from you:</strong> [Final copy sign-off by end of week 3.]</p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="dz-card reveal">
+          <div class="dz-card-ghost" aria-hidden="true">03</div>
+          <div class="dz-card-head">
+            <div class="dz-card-head-copy">
+              <h3 class="dz-card-title">[Workstream three: launch and handoff]</h3>
+              <p class="dz-meta"><span>Workstream</span><span class="dz-meta-sep">/</span><span>Week 6</span><span class="dz-meta-sep">/</span><span>[OWNER]</span></p>
+            </div>
+            <div class="dz-stamp tilt-r"><b>W6</b><span>kicks off</span></div>
+          </div>
+          <div class="dz-dim-strip">
+            <span class="dz-dim" role="img" aria-label="Strategy 1 of 5"><b>Strategy</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Design 1 of 5"><b>Design</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Build 2 of 5"><b>Build</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Content 2 of 5"><b>Content</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+            <span class="dz-dim" role="img" aria-label="Launch 5 of 5"><b>Launch</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i></span></span>
+          </div>
+          <div class="dz-card-cols">
+            <div class="dz-card-main">
+              <p class="dz-body-lg">[Launch is a checklist, not a hope. Say what gets verified before DNS moves and what the client sees the morning after.]</p>
+              <p class="dz-lead"><strong>The work:</strong> [Pre-launch QA pass, performance and SEO baseline, DNS cutover at a scheduled window, post-launch monitoring for 72 hours.]</p>
+              <p class="dz-lead"><strong>The outcome:</strong> [Live site, clean handoff doc, and every credential in your hands, not ours.]</p>
+            </div>
+            <aside class="dz-card-rail">
+              <p class="dz-lead"><strong>You get:</strong> [Launch checklist, training screen-share, 30 days of fixes included.]</p>
+              <p class="dz-lead"><strong>We need from you:</strong> [Registrar access 48 hours before cutover.]</p>
+            </aside>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Deliverables (navy band, numbered editorial list) -->
+  <section class="dz-section dz-band graph-grid-light">
+    <div class="dz-wrap">
+      <header class="dz-sec-row dz-sec-row-light">
+        <span class="dz-sec-num" aria-hidden="true">03</span>
+        <h2 class="dz-sec-head">What you walk away with</h2>
+      </header>
+      <ol class="dz-patterns">
+        <li class="dz-pattern reveal">
+          <span class="dz-pattern-num" aria-hidden="true">01</span>
+          <div class="dz-pattern-copy">
+            <h3>[Deliverable one, e.g. full design system]</h3>
+            <p><strong>What it is:</strong> [one line on the artifact and the decision it locks in].</p>
+          </div>
+          <div class="dz-pattern-count"><strong>W2</strong><span>delivered</span></div>
+        </li>
+        <li class="dz-pattern reveal">
+          <span class="dz-pattern-num" aria-hidden="true">02</span>
+          <div class="dz-pattern-copy">
+            <h3>[Deliverable two, e.g. page-by-page comps]</h3>
+            <p><strong>What it is:</strong> [one line; keep it concrete enough to invoice against].</p>
+          </div>
+          <div class="dz-pattern-count"><strong>W2</strong><span>delivered</span></div>
+        </li>
+        <li class="dz-pattern reveal">
+          <span class="dz-pattern-num" aria-hidden="true">03</span>
+          <div class="dz-pattern-copy">
+            <h3>[Deliverable three, e.g. the built site on staging]</h3>
+            <p><strong>What it is:</strong> [one line].</p>
+          </div>
+          <div class="dz-pattern-count"><strong>W4</strong><span>delivered</span></div>
+        </li>
+        <li class="dz-pattern reveal">
+          <span class="dz-pattern-num" aria-hidden="true">04</span>
+          <div class="dz-pattern-copy">
+            <h3>[Deliverable four, e.g. lead capture wired end to end]</h3>
+            <p><strong>What it is:</strong> [one line].</p>
+          </div>
+          <div class="dz-pattern-count"><strong>W5</strong><span>delivered</span></div>
+        </li>
+        <li class="dz-pattern reveal">
+          <span class="dz-pattern-num" aria-hidden="true">05</span>
+          <div class="dz-pattern-copy">
+            <h3>[Deliverable five, e.g. the live launch]</h3>
+            <p><strong>What it is:</strong> [one line].</p>
+          </div>
+          <div class="dz-pattern-count"><strong>W6</strong><span>delivered</span></div>
+        </li>
+        <li class="dz-pattern reveal">
+          <span class="dz-pattern-num" aria-hidden="true">06</span>
+          <div class="dz-pattern-copy">
+            <h3>[Deliverable six, e.g. handoff doc and training]</h3>
+            <p><strong>What it is:</strong> [one line].</p>
+          </div>
+          <div class="dz-pattern-count"><strong>W6</strong><span>delivered</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. The investment (cream, CLEAN per the hybrid rule: graph paper,
+       condensed headers, thin rules, at most ONE sticker) -->
+  <section class="dz-section">
+    <div class="dz-wrap">
+      <header class="dz-sec-row">
+        <span class="dz-sec-num" aria-hidden="true">04</span>
+        <h2 class="dz-sec-head">The investment</h2>
+      </header>
+      <div class="dz-card-cols" style="margin-top:0">
+        <div>
+          <ul class="dz-rule-list">
+            <li class="dz-price-row"><span>[Workstream one: strategy and design]</span><b>[$X,XXX]</b></li>
+            <li class="dz-price-row"><span>[Workstream two: the build]</span><b>[$X,XXX]</b></li>
+            <li class="dz-price-row"><span>[Workstream three: launch and handoff]</span><b>[$X,XXX]</b></li>
+            <li class="dz-price-row dz-price-total"><span>Total, fixed</span><b>[$XX,XXX]</b></li>
+          </ul>
+          <p class="dz-lead" style="margin-top:28px"><span class="stk dz-square stk-cobalt tilt-l2" style="font-size:16px">50% to begin</span></p>
+        </div>
+        <aside>
+          <p class="dz-lead" style="margin-top:0"><strong>The schedule:</strong> [50% to reserve the build slot, 50% at launch. Card or ACH.]</p>
+          <p class="dz-lead"><strong>What's included:</strong> [Everything in sections 02 and 03, plus 30 days of post-launch fixes.]</p>
+          <p class="dz-lead"><strong>What's not:</strong> [Ongoing hosting and care plan, quoted separately at signing.]</p>
+          <p class="dz-lead"><strong>Validity:</strong> [This pricing holds through [DATE + 14 DAYS].]</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Timeline (navy band, week strip) -->
+  <section class="dz-section dz-band graph-grid-light">
+    <div class="dz-wrap">
+      <header class="dz-sec-row dz-sec-row-light">
+        <span class="dz-sec-num" aria-hidden="true">05</span>
+        <h2 class="dz-sec-head">The six-week build</h2>
+      </header>
+      <p class="dz-strip-angle">Kickoff to launch in six weeks. You see real work every single week.</p>
+      <div class="dz-day-strip dz-day-strip-6">
+        <div class="dz-day-cell reveal"><span class="dz-day-label">Week 1</span><p>[Kickoff, discovery, competitive teardown, messaging architecture.]</p></div>
+        <div class="dz-day-cell reveal"><span class="dz-day-label">Week 2</span><p>[Design direction locked; homepage and key-page comps for sign-off.]</p></div>
+        <div class="dz-day-cell reveal"><span class="dz-day-label">Week 3</span><p>[Build begins; final copy due; first pages on staging.]</p></div>
+        <div class="dz-day-cell reveal"><span class="dz-day-label">Week 4</span><p>[Full site clickable on staging; punch list opens.]</p></div>
+        <div class="dz-day-cell reveal"><span class="dz-day-label">Week 5</span><p>[Punch list closed; QA, performance and SEO baseline.]</p></div>
+        <div class="dz-day-cell reveal"><span class="dz-day-label">Week 6</span><p>[Scheduled DNS cutover, launch, training, handoff.]</p></div>
+      </div>
+      <div class="dz-strip-foot">
+        <p class="dz-lead"><strong>First step:</strong> [Accept below; kickoff call goes on the calendar within 2 business days.]</p>
+        <p class="dz-lead"><strong>Your time cost:</strong> [One kickoff hour plus two 30-minute reviews per week.]</p>
+        <p class="dz-lead"><strong>Success looks like:</strong> [Live site converting by [MONTH], measured against the baseline we set in week 1.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Close -->
+  <footer class="dz-section" id="accept">
+    <div class="dz-wrap">
+      <div class="dz-close-cta">
+        <div>
+          <h2 class="sk-headline dz-close-head">This slot is held<br>until [DATE + 14 DAYS].</h2>
+          <div class="dz-close-squiggle">
+            <svg class="dz-squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 2, 52 11, 80 6 S 134 3, 162 8 S 204 4, 218 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <p class="dz-lead" style="max-width:56ch"><strong>Accepting:</strong> [one click below, then the deposit invoice and kickoff scheduler arrive in your inbox. Questions first? Reply to the email this came with.]</p>
+        </div>
+        <!-- Wire href to the standard /api/accept-proposal flow for this site. -->
+        <a class="stk dz-square stk-orange tilt-r2 dz-cta" href="#accept">Accept proposal</a>
+      </div>
+      <div class="sk-foot dz-foot">
+        <span>561 Media, Delray Beach FL</span>
+        <a class="sk-url" href="https://561media.com">561media.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+/* 561 Media - Dossier layer reveal script (v2, 7/14/2026 house standard).
+ * Verbatim from ~/561-signal-report/build.py. Pairs with the html.js .reveal
+ * rules in dossier.css. Gate the CSS behind a head snippet so JS-off pages
+ * never hide content: a script tag in <head> that runs
+ *   document.documentElement.classList.add('js');
+ * (No literal closing script tag in this comment: this file gets inlined.)
+ *
+ * NOTE: the safety sweep below is a bug fix, not decoration. An
+ * IntersectionObserver alone strands hidden sections when the page loads
+ * deep-linked (hash anchors), after scrollbar jumps, or on the End key.
+ * Do not remove it.
+ */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  /* Safety sweep: reveal anything in or above the viewport even if the
+     observer misses it (deep links, scrollbar jumps, End key). A report
+     must never show a blank section. */
+  function sweep() {
+    var limit = window.innerHeight + 200;
+    document.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < limit && r.bottom > -200) { el.classList.add('in'); }
+    });
+  }
+  window.addEventListener('scroll', sweep, { passive: true });
+  window.addEventListener('resize', sweep, { passive: true });
+  setInterval(sweep, 800);
+  sweep();
+})();
+
+  </script>
+</body>
+</html>

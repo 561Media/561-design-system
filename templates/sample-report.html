@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>561 Signal Report: South Florida AI Buyers</title>
+  <link rel="stylesheet" href="https://use.typekit.net/vmt1ngp.css">
+  <style>
+:root{
+  --navy:#1a3648;
+  --cobalt:#2540ff;
+  --orange:#ec6a2a;
+  --lime:#c2f53f;
+  --cream:#f1f1e6;
+  --disp:"obviously-narrow","Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"acumin-pro","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26,54,72,.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(26,54,72,.05) 0 1px, transparent 1px 46px);
+  color:var(--navy);
+  font-family:var(--body);
+  font-weight:400;
+  font-size:17px;
+  line-height:1.6;
+}
+a{color:var(--cobalt)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 44px}
+section{padding:104px 0}
+@media(max-width:760px){section{padding:60px 0}.wrap{padding:0 20px}}
+
+/* ---- Running dossier furniture ---- */
+.edge-label{
+  position:fixed;left:10px;top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;
+  font-family:var(--disp);font-weight:700;text-transform:uppercase;
+  font-size:13px;letter-spacing:.22em;
+  color:var(--cream);opacity:.38;mix-blend-mode:difference;
+  pointer-events:none;z-index:40;white-space:nowrap;
+}
+@media(max-width:1120px){.edge-label{display:none}}
+
+.sec-row{display:flex;align-items:flex-end;gap:26px;border-top:3px solid currentColor;padding-top:26px;margin-bottom:56px}
+.sec-num{
+  font-family:var(--disp);font-weight:700;line-height:.78;
+  font-size:clamp(4.4rem,8.5vw,7.5rem);
+  color:transparent;-webkit-text-stroke:2.5px rgba(26,54,72,.55);
+}
+.sec-row-light .sec-num{-webkit-text-stroke:2.5px rgba(241,241,230,.6)}
+.sec-head{
+  font-family:var(--disp);font-weight:700;line-height:.88;letter-spacing:-.005em;
+  text-transform:uppercase;font-size:clamp(2.6rem,5.4vw,4.6rem);
+}
+@media(max-width:600px){.sec-row{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:36px}}
+
+/* ---- Type ---- */
+.sk-headline{font-family:var(--disp);font-weight:700;line-height:.9;letter-spacing:-.005em;text-transform:uppercase}
+.sk-accent{font-family:var(--disp);font-style:italic;font-weight:700;letter-spacing:0;color:var(--cobalt)}
+.lead-para{margin-top:16px;font-size:16.5px}
+.lead-para strong{font-weight:700}
+.signal-para{font-size:18px;line-height:1.6}
+.meta-row{font-family:var(--disp);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.05em;margin-top:10px}
+.meta-sep{margin:0 10px;opacity:.45}
+.meta-light{color:rgba(241,241,230,.82)}
+
+/* ---- Stickers, tape, stamps (die-cut, square only) ---- */
+.stk{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#fff;border:5px solid #fff;box-shadow:0 12px 28px rgba(26,54,72,.24);padding:16px 24px}
+.stk-navy{background:var(--navy)}
+.stk-orange{background:var(--orange)}
+.stk-cobalt{background:var(--cobalt)}
+.stk-cream{background:var(--cream);color:var(--navy)}
+.tilt-l{transform:rotate(-6deg)}
+.tilt-r{transform:rotate(5deg)}
+.tilt-l2{transform:rotate(-3.5deg)}
+.tilt-r2{transform:rotate(7deg)}
+
+.tape{
+  display:inline-block;font-family:var(--disp);font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--navy);background:rgba(255,255,255,.74);
+  box-shadow:0 5px 12px rgba(26,54,72,.16);padding:10px 26px;
+  clip-path:polygon(1.5% 0,98.5% 5%,100% 86%,97% 100%,2.5% 95%,0 14%);
+}
+
+.score-stamp{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;flex:none;font-family:var(--disp);font-weight:700;text-transform:uppercase;
+  width:124px;height:124px;color:#fff;background:var(--cobalt);border:5px solid #fff;
+  box-shadow:0 14px 30px rgba(26,54,72,.26), inset 0 0 0 2px rgba(255,255,255,.45);
+}
+.score-stamp b{font-size:56px;line-height:.85}
+.score-stamp span{font-size:12.5px;letter-spacing:.08em}
+.stamp-lime{background:var(--lime);color:var(--navy);box-shadow:0 14px 30px rgba(0,0,0,.3), inset 0 0 0 2px rgba(26,54,72,.35)}
+
+/* ---- Dimension strip ---- */
+.dim-strip{display:flex;flex-wrap:wrap;gap:10px 34px;border-top:1px solid rgba(26,54,72,.3);border-bottom:1px solid rgba(26,54,72,.3);padding:13px 0;margin-top:26px}
+.dim{display:inline-flex;align-items:center;gap:9px}
+.dim b{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.05em}
+.sqs{display:inline-flex;gap:3px}
+.sq{width:11px;height:11px;border:1.5px solid var(--navy);display:inline-block}
+.sq.on{background:var(--cobalt);border-color:var(--cobalt)}
+.dim-light{border-color:rgba(241,241,230,.35)}
+.dim-light .sq{border-color:var(--cream)}
+.dim-light .sq.on{background:var(--lime);border-color:var(--lime)}
+
+/* ---- Doodles ---- */
+.doodle{display:block;width:150px;height:96px}
+.squiggle{display:block;width:100%;height:12px}
+
+/* ---- Footer rule ---- */
+.sk-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--disp);font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-top:3px solid var(--navy);padding-top:18px;font-size:17px}
+.sk-foot .sk-url{color:var(--orange);text-decoration:none}
+.sk-foot a{color:inherit}
+
+/* ---- Cover ---- */
+.cover{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:44px 44px 48px;overflow:hidden}
+@media(max-width:760px){.cover{padding:28px 20px 32px}}
+.cover-top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-family:var(--disp);font-weight:700;text-transform:uppercase}
+.cover-brand{font-size:26px;letter-spacing:.02em}
+.cover-doc{font-size:16px;letter-spacing:.08em}
+.cover-main{position:relative;flex:1;padding:64px 0 40px}
+.cover-ghost{
+  position:absolute;top:-6%;right:-3%;z-index:0;pointer-events:none;
+  font-family:var(--disp);font-weight:700;line-height:.78;
+  font-size:clamp(15rem,30vw,27rem);transform:rotate(5deg);
+  color:transparent;-webkit-text-stroke:3px rgba(26,54,72,.24);
+}
+.cover-h1{position:relative;z-index:1;font-size:clamp(4.6rem,12vw,11rem);color:var(--navy)}
+.cover-line{position:relative;z-index:1;font-size:clamp(1.8rem,3.8vw,3rem);margin-top:18px;text-transform:none}
+.cover-line-squiggle{color:var(--orange);max-width:420px;margin-top:6px}
+.cover-arrow{position:absolute;z-index:1;left:43%;top:22%;color:var(--cobalt);transform:rotate(-12deg)}
+.cover-arrow-2{position:absolute;z-index:1;right:26%;bottom:0;color:var(--orange);transform:rotate(28deg)}
+.cover-cluster{
+  position:absolute;z-index:2;right:0;top:35%;width:min(520px,44vw);
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+.cover-cluster .tape{font-size:18px}
+.cover-cluster .stk{font-size:25px}
+.cluster-1{margin-left:6%}
+.cluster-2{margin-left:36%;margin-top:-16px}
+.cluster-3{margin-left:0;margin-top:14px}
+.cluster-4{margin-left:42%;margin-top:-20px}
+.cluster-5{margin-left:14%;margin-top:16px}
+.cover-prepared{position:relative;z-index:1;margin-top:56px;font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:19px;letter-spacing:.05em}
+.cover-prepared .sk-accent{text-transform:none;font-size:1.25em;margin-left:6px}
+@media(max-width:900px){
+  .cover{min-height:0}
+  .cover-ghost{font-size:11rem;top:0;right:-4%}
+  .cover-arrow,.cover-arrow-2{display:none}
+  .cover-cluster{position:static;width:100%;margin-top:40px;flex-direction:row;flex-wrap:wrap;gap:18px;align-items:center}
+  .cover-cluster>*{margin:0!important}
+}
+
+/* ---- Bands ---- */
+.band{
+  background-color:var(--navy);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 46px);
+  color:var(--cream);
+}
+.band a{color:var(--cream)}
+
+/* ---- Verdict ---- */
+.verdict-copy{font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:1.12;font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:1160px}
+.v-accent{font-style:italic;color:var(--cobalt);background:var(--cream);padding:0 .16em;text-transform:uppercase;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.verdict-row{display:flex;align-items:flex-end;gap:12px;margin-top:64px;flex-wrap:wrap}
+.verdict-arrow{color:var(--lime);transform:rotate(24deg);margin:0 6px -10px 0}
+.stat-stickers{display:flex;gap:48px;flex-wrap:wrap;align-items:center}
+.stat-stk{flex-direction:column;gap:6px;padding:22px 32px;font-size:16px}
+.stat-stk b{display:block;font-size:58px;line-height:.9}
+.stat-stk b.stat-window{font-size:30px;line-height:1;max-width:210px}
+@media(max-width:760px){.stat-stickers{gap:30px}.verdict-arrow{display:none}}
+
+/* ---- ICP ---- */
+.icp-grid{position:relative;display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+@media(max-width:860px){.icp-grid{grid-template-columns:1fr;gap:36px}}
+.icp-col h3{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:.95;margin-bottom:22px}
+.icp-col .lead-para{font-size:18px;margin-top:22px;max-width:62ch}
+.icp-arrow{position:absolute;left:40%;bottom:9%;color:var(--cobalt);transform:rotate(-20deg)}
+.icp-arrow .doodle{width:180px;height:112px}
+@media(max-width:860px){.icp-arrow{display:none}}
+.icp-disq{background:var(--navy);color:var(--cream);padding:40px 40px 34px;transform:rotate(.6deg);box-shadow:0 18px 40px rgba(26,54,72,.24)}
+.icp-disq h3{color:var(--cream)}
+.icp-disq ul{list-style:none}
+.icp-disq li{padding:13px 0 13px 34px;border-top:1px solid rgba(241,241,230,.28);position:relative;font-size:16px}
+.icp-disq li:first-child{border-top:0;padding-top:0}
+.icp-disq li::before{content:"\00D7";position:absolute;left:0;font-family:var(--disp);font-weight:700;font-size:22px;line-height:1;color:var(--lime)}
+.icp-disq li:first-child::before{top:-2px}
+
+/* ---- Spotlight (on navy) ---- */
+.spot{position:relative}
+.spot-ghost{
+  position:absolute;top:-70px;right:170px;z-index:0;pointer-events:none;
+  font-family:var(--disp);font-weight:700;line-height:.8;
+  font-size:clamp(11rem,22vw,20rem);
+  color:transparent;-webkit-text-stroke:2.5px rgba(241,241,230,.22);
+}
+.card-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.card-head-copy{max-width:72%}
+.spot-name{font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(2.8rem,5.6vw,4.4rem)}
+.spot .score-stamp{width:150px;height:150px;margin-top:6px}
+.spot .score-stamp b{font-size:70px}
+.spot-excerpt-wrap{position:relative;z-index:1;margin-top:44px;max-width:980px}
+.spot-excerpt{font-family:var(--disp);font-weight:700;font-size:clamp(1.5rem,2.7vw,2.1rem);line-height:1.12;text-transform:none}
+.spot-squiggle{color:var(--lime);max-width:560px;margin-top:8px}
+.spot-source{display:inline-block;margin-top:14px;font-weight:700;font-size:16px;color:var(--cream);text-decoration-thickness:2px;word-break:break-word}
+.spot-cols{position:relative;z-index:1;display:grid;grid-template-columns:7fr 5fr;gap:52px;margin-top:40px}
+@media(max-width:860px){
+  .spot-cols{grid-template-columns:1fr;gap:24px}
+  .card-head{gap:14px}
+  .card-head-copy{max-width:calc(100% - 112px)}
+  .score-stamp{width:96px;height:96px;border-width:4px}
+  .score-stamp b{font-size:42px}
+  .score-stamp span{font-size:11px}
+  .spot .score-stamp{width:108px;height:108px;margin-top:0}
+  .spot .score-stamp b{font-size:48px}
+}
+.spot-rail .dim-strip{margin-top:0;margin-bottom:10px}
+.spot-opener{margin-top:52px}
+
+/* ---- Opener notes (taped) ---- */
+.note{position:relative;background:#fff;color:var(--navy);border:1px solid rgba(26,54,72,.5);padding:34px 38px 30px;box-shadow:0 16px 36px rgba(26,54,72,.18)}
+.opener{margin-top:44px;transform:rotate(-.7deg)}
+.note-tape{position:absolute;width:104px;height:32px;background:rgba(241,241,230,.92);box-shadow:0 4px 9px rgba(26,54,72,.22);clip-path:polygon(2% 0,98% 6%,100% 84%,97% 100%,3% 94%,0 16%)}
+.note-tape.tl{top:-15px;left:-26px;transform:rotate(-36deg)}
+.note-tape.tr{top:-15px;right:-26px;transform:rotate(36deg)}
+.opener-lead{display:block;font-size:1.45rem;margin-bottom:10px;text-transform:none}
+.opener p{font-size:17px;line-height:1.6}
+.opener p::before{content:"\201C";font-family:var(--disp);font-weight:700;color:var(--cobalt);margin-right:2px}
+.opener p::after{content:"\201D";font-family:var(--disp);font-weight:700;color:var(--cobalt);margin-left:2px}
+
+/* ---- Shortlist cards (editorial spreads) ---- */
+.cards{display:flex;flex-direction:column;gap:72px}
+.card{position:relative;background:#fff;border:2px solid var(--navy);padding:46px 52px 42px;box-shadow:0 18px 44px rgba(26,54,72,.12)}
+.card-ghost{
+  position:absolute;top:-22px;right:150px;z-index:0;pointer-events:none;
+  font-family:var(--disp);font-weight:700;line-height:.8;font-size:290px;
+  color:transparent;-webkit-text-stroke:2px rgba(26,54,72,.17);
+}
+.card-note{position:absolute;top:-20px;left:52px;z-index:3;font-size:17px}
+.card .score-stamp{margin-top:-78px;margin-right:6px}
+.prospect-name{font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(2.4rem,4vw,3.4rem)}
+.card .dim-strip{position:relative;z-index:1}
+.card-cols{position:relative;z-index:1;display:grid;grid-template-columns:8fr 4fr;gap:48px;margin-top:26px}
+.card-main .signal-para{margin-top:0}
+.card-rail .lead-para:first-child{margin-top:0}
+.card-rail{border-left:1px solid rgba(26,54,72,.3);padding-left:34px}
+@media(max-width:860px){
+  .card{padding:28px 22px}
+  .card-ghost{font-size:130px;right:8px}
+  .card .score-stamp{margin-top:-52px}
+  .card-cols{grid-template-columns:1fr;gap:8px}
+  .card-rail{border-left:0;padding-left:0;margin-top:14px}
+  .card-note{left:16px}
+}
+.source-link{font-weight:700;text-decoration-thickness:2px;word-break:break-word}
+
+/* ---- Patterns (on navy) ---- */
+.patterns{list-style:none}
+.pattern{display:grid;grid-template-columns:150px 1fr 190px;gap:36px;align-items:center;padding:36px 0;border-top:1px solid rgba(241,241,230,.32)}
+.pattern:last-child{border-bottom:1px solid rgba(241,241,230,.32)}
+@media(max-width:760px){.pattern{grid-template-columns:80px 1fr;gap:16px}.pattern-count{grid-column:2;text-align:left}}
+.pattern-num{
+  font-family:var(--disp);font-weight:700;line-height:.8;font-size:clamp(4rem,7vw,6.4rem);
+  color:transparent;-webkit-text-stroke:2px rgba(241,241,230,.5);
+}
+.pattern-copy h3{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1}
+.pattern-copy p{margin-top:8px;font-size:16.5px;max-width:640px}
+.pattern-count{text-align:right}
+.pattern-count strong{font-family:var(--disp);font-weight:700;font-size:clamp(3rem,5vw,4.4rem);line-height:.85;color:var(--lime);display:block}
+.pattern-count span{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.06em;opacity:.85}
+
+/* ---- Seven-day plan ---- */
+.plan-angle{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.04;max-width:980px;margin-bottom:48px}
+.day-strip{display:grid;grid-template-columns:repeat(7,1fr)}
+@media(max-width:900px){.day-strip{grid-template-columns:1fr}}
+.day-cell{border-top:3px solid var(--navy);border-left:1px solid rgba(26,54,72,.3);padding:16px 14px 0;min-height:190px}
+.day-cell:first-child{border-left:0}
+@media(max-width:900px){.day-cell{border-left:0;min-height:0;padding-bottom:16px}}
+.day-label{display:block;font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:1.7rem;line-height:.9;margin-bottom:10px}
+.day-cell p{font-size:14px;line-height:1.5}
+.plan-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;margin-top:52px;border-top:1px solid rgba(26,54,72,.3);padding-top:26px}
+@media(max-width:760px){.plan-foot{grid-template-columns:1fr;gap:6px}}
+.plan-foot .lead-para{margin-top:0;font-size:15.5px}
+
+/* ---- Methodology (small print on navy) ---- */
+.method-head{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(1.7rem,3vw,2.4rem);line-height:.95;margin-bottom:34px;border-top:3px solid var(--cream);padding-top:22px}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+@media(max-width:760px){.method-grid{grid-template-columns:1fr;gap:28px}}
+.method-grid p,.method-grid li{font-size:14.5px;line-height:1.6;color:rgba(241,241,230,.92)}
+.method-grid .lead-para{margin-top:0}
+.method-grid ul{list-style:none}
+.method-grid li{padding:10px 0;border-top:1px solid rgba(241,241,230,.25)}
+.method-grid li:first-child{border-top:0;padding-top:0}
+
+/* ---- Close ---- */
+.close-cta{display:flex;justify-content:space-between;align-items:center;gap:44px;flex-wrap:wrap;margin-bottom:72px}
+.close-head{font-size:clamp(2.8rem,6.4vw,5.4rem)}
+.close-squiggle{color:var(--orange);max-width:360px;margin-top:10px}
+.cta-stk{font-size:24px;text-decoration:none;padding:26px 38px}
+.close-foot{font-size:16px}
+
+/* ---- Motion (JS-gated, reduced-motion safe) ---- */
+html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .32s ease-out,transform .32s ease-out}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ---- Print ---- */
+@page{size:letter;margin:12mm}
+@media print{
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:40px 0}
+  .edge-label{display:none}
+  .cover{min-height:0;padding:24px 0 40px;page-break-after:always}
+  .cover-ghost{font-size:11rem}
+  .cover-cluster{position:static;width:100%;margin-top:32px;flex-direction:row;flex-wrap:wrap;gap:18px}
+  .cover-cluster>*{margin:0!important}
+  .cover-arrow,.cover-arrow-2{display:none}
+  .spotlight-sec,.shortlist,.patterns-sec,.plan-sec{break-before:page}
+  .pattern,.day-cell,.icp-disq,.note,.card-head,.dim-strip{break-inside:avoid}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .stk,.score-stamp,.note,.icp-disq,.tape{box-shadow:none}
+  .card .score-stamp{margin-top:0}
+  .card-ghost,.spot-ghost,.sec-num,.pattern-num,.cover-ghost{-webkit-text-stroke-width:1px}
+  a{text-decoration:none}
+  .source-link,.spot-source{text-decoration:underline}
+}
+</style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <div class="edge-label" aria-hidden="true">561 Signal Report / 561 Media / July 13, 2026</div>
+
+  <!-- 1. Cover -->
+  <header class="cover wrap">
+    <div class="cover-top">
+      <div class="cover-brand">561 Media</div>
+      <div class="cover-doc">Commercial signal dossier</div>
+    </div>
+    <div class="cover-main">
+      <div class="cover-ghost" aria-hidden="true">08</div>
+      <h1 class="sk-headline cover-h1">Signal<br>Report</h1>
+      <p class="sk-accent cover-line">eight buyers, evidence attached</p>
+      <div class="squiggle-wrap cover-line-squiggle"><svg class="squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 2, 52 11, 80 6 S 134 3, 162 8 S 204 4, 218 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="cover-arrow" aria-hidden="true"><svg class="doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M8 12 C 52 52, 96 30, 138 84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M112 82 L 140 87 L 134 58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="cover-arrow-2" aria-hidden="true"><svg class="doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M8 12 C 52 52, 96 30, 138 84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M112 82 L 140 87 L 134 58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="cover-cluster">
+        <span class="stk stk-navy tilt-l cluster-1">561 Media</span>
+        <span class="stk stk-cobalt tilt-r2 cluster-2">08 targets</span>
+        <span class="tape tilt-l2 cluster-3">Evidence attached</span>
+        <span class="stk stk-orange tilt-l cluster-4">Next 14 days</span>
+        <span class="tape tilt-r cluster-5">July 13, 2026</span>
+      </div>
+      <p class="cover-prepared">Prepared for <span class="sk-accent">Sample Report</span></p>
+    </div>
+    <div class="sk-foot">
+      <span><a href="https://transform.561media.com" style="text-decoration:none">561 AI Transformation Install</a></span>
+      <a class="sk-url" href="https://transform.561media.com">transform.561media.com</a>
+    </div>
+  </header>
+
+  <!-- 2. Verdict band -->
+  <section class="band">
+    <div class="wrap">
+      <header class="sec-row sec-row-light"><span class="sec-num" aria-hidden="true">01</span><h2 class="sec-head">The verdict</h2></header>
+      <p class="verdict-copy">South Florida operators are <em class="v-accent">trying to hire their way into AI</em>. Eight companies in the Palm Beach to Miami corridor posted AI roles or made public AI commitments inside 90 days, and every posting describes work an install ships in weeks, not quarters.</p>
+      <div class="verdict-row">
+        <span class="verdict-arrow" aria-hidden="true"><svg class="doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M8 12 C 52 52, 96 30, 138 84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M112 82 L 140 87 L 134 58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="stat-stickers">
+          <span class="stk stk-cream stat-stk tilt-l"><b>08</b>targets found</span>
+          <span class="stk stk-cobalt stat-stk tilt-r"><b>07</b>verified contacts</span>
+          <span class="stk stk-orange stat-stk tilt-l2"><b class="stat-window">Next 14 days</b>hottest window</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ICP -->
+  <section class="wrap">
+    <header class="sec-row"><span class="sec-num" aria-hidden="true">02</span><h2 class="sec-head">Who this report hunts for</h2></header>
+    <div class="icp-grid">
+      <div class="icp-arrow" aria-hidden="true"><svg class="doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M10 96 C 58 66, 92 88, 142 26" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M116 26 L 144 23 L 140 52" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="icp-col">
+        <h3>Who buys, and what trips the wire</h3>
+        <p class="lead-para"><strong>The buyer:</strong> South Florida companies with 50 to 500 employees where the owner or a named executive controls the budget and the operation runs on documented process.</p>
+        <p class="lead-para"><strong>The trigger:</strong> A live job posting for an AI, automation, or transformation role, or a public executive commitment to AI investment, dated within the last 90 days.</p>
+        <p class="lead-para"><strong>The scope:</strong> Company signals only: job postings, trade and local press, reviews, and public business directories across Palm Beach, Broward, and Miami-Dade counties, 90-day window</p>
+      </div>
+      <div class="icp-col icp-disq">
+        <h3>Disqualified on sight</h3>
+        <ul><li>Enterprises over 500 employees with mature internal AI teams already in place</li><li>Companies outside a day&#x27;s drive of the Palm Beach to Miami corridor</li><li>Agencies and consultancies likely to build the same offer themselves</li><li>Targets whose role was filled or pulled before outreach day</li><li>Signals older than 12 months with no corroborating second source</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Top prospect spotlight -->
+  <section class="band spotlight-sec">
+    <div class="wrap">
+      <header class="sec-row sec-row-light"><span class="sec-num" aria-hidden="true">03</span><h2 class="sec-head">The top signal</h2></header>
+      
+    <article class="spot reveal">
+      <div class="spot-ghost" aria-hidden="true">01</div>
+      <div class="card-head spot-head">
+        <div class="card-head-copy">
+          <h3 class="spot-name">Excell Refrigeration</h3>
+          <p class="meta-row meta-light"><span>Commercial refrigeration and HVAC contractor, Riviera Beach FL</span><span class="meta-sep">/</span><span>Job posting</span><span class="meta-sep">/</span><span>July 10, 2026</span></p>
+        </div>
+        <div class="score-stamp stamp-lime tilt-r"><b>92</b><span>/100 fit</span></div>
+      </div>
+      <div class="spot-excerpt-wrap">
+        <p class="spot-excerpt">&ldquo;The job description asks one coordinator to identify repetitive admin across accounting, dispatch, and customer service and automate it with AI tools, naming ChatGPT and Claude proficiency as requirements.&rdquo;</p>
+        <div class="squiggle-wrap spot-squiggle"><svg class="squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 2, 52 11, 80 6 S 134 3, 162 8 S 204 4, 218 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <a class="source-link spot-source" href="https://www.simplyhired.com/job/Nc9SZUvgGNo2Tj8-q4M6mo0ObsNDW46J0RJQkAtRC6O5jlzPaeznLg" target="_blank" rel="noreferrer">Source: Business Process &amp; AI Coordinator, SimplyHired listing</a>
+      </div>
+      <div class="spot-cols">
+        <div class="spot-main">
+          <p class="signal-para">Posted a Business Process and AI Coordinator role on July 10 to eliminate repetitive administrative work across accounting, dispatch, and customer service. The posting requires proficiency with ChatGPT or Claude, which means the company has already decided the work is AI work; it just has not decided who does it.</p>
+          <p class="lead-para"><strong>Why now:</strong> The freshest signal in the set. The req went up four days before this report, so the budget conversation is happening right now and no hire has been made yet.</p>
+          <p class="lead-para"><strong>Why it fits:</strong> Family-run Palm Beach County contractor in our backyard. A single junior generalist hire carrying this scope is a churn risk; a fixed-scope install delivers the same outcome with documentation the team keeps.</p>
+        </div>
+        <aside class="spot-rail">
+          <div class="dim-strip dim-light"><span class="dim" role="img" aria-label="Pain 5 of 5"><b>Pain</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Fit 5 of 5"><b>Fit</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Timing 5 of 5"><b>Timing</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Reach 3 of 5"><b>Reach</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Evidence 5 of 5"><b>Evidence</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span></div>
+          <p class="lead-para"><strong>The channel:</strong> Email Brian Galvin, GM and Owner, via the public company address, with the office line as backup. Lead with install-versus-hire math for a family-run contractor.</p>
+          <p class="lead-para"><strong>Watch for:</strong> Only a public site email is on file. Confirm the direct owner address and that the req is still open before the first touch.</p>
+        </aside>
+      </div>
+      <blockquote class="note opener spot-opener"><span class="note-tape tl" aria-hidden="true"></span><span class="note-tape tr" aria-hidden="true"></span><span class="opener-lead sk-accent">the suggested opener</span><p>Brian, I saw the Business Process and AI Coordinator role you posted last week. We are a Palm Beach County shop that builds exactly that function: agents that clear repetitive admin out of accounting, dispatch, and customer service, trained on your own procedures. One junior generalist hire carries real churn risk; an install gives you the same scope in weeks, documented so your team owns it. Worth 20 minutes to compare the math before you start interviews?</p></blockquote>
+    </article>
+    </div>
+  </section>
+
+  <!-- 5. Shortlist -->
+  <section class="wrap shortlist">
+    <header class="sec-row"><span class="sec-num" aria-hidden="true">04</span><h2 class="sec-head">The shortlist</h2></header>
+    <div class="cards">
+    <article class="card reveal">
+      <div class="card-ghost" aria-hidden="true">02</div>
+      <span class="tape card-note tilt-l2">Open a month</span>
+      <div class="card-head">
+        <div class="card-head-copy">
+          <h3 class="prospect-name">Straticon</h3>
+          <p class="meta-row "><span>Luxury and marine construction, Stuart and Deerfield Beach FL</span><span class="meta-sep">/</span><span>Job posting</span><span class="meta-sep">/</span><span>June 18, 2026</span></p>
+        </div>
+        <div class="score-stamp tilt-r"><b>92</b><span>/100 fit</span></div>
+      </div>
+      <div class="dim-strip"><span class="dim" role="img" aria-label="Pain 5 of 5"><b>Pain</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Fit 5 of 5"><b>Fit</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Timing 4 of 5"><b>Timing</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Reach 5 of 5"><b>Reach</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Evidence 5 of 5"><b>Evidence</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span></div>
+      <div class="card-cols">
+        <div class="card-main">
+          <p class="signal-para">Hiring a Software and AI Implementation Specialist to own all technology: implement project management and estimating software, automate high-friction workflows across departments, deploy AI tools, and train staff. The role has been open roughly four weeks, which suggests the unicorn who does all of that in one body has not appeared.</p>
+          <p class="lead-para"><strong>The evidence:</strong> The LinkedIn posting assigns one specialist the full stack: software implementation, cross-department workflow automation, AI deployment, and staff training, and it has stayed open since June 18.
+            <a class="source-link" href="https://www.linkedin.com/jobs/view/software-ai-implementation-specialist-at-straticon-4429353990" target="_blank" rel="noreferrer">Source: Software &amp; AI Implementation Specialist, LinkedIn Jobs</a></p>
+          <p class="lead-para"><strong>Why it fits:</strong> Mid-size Florida contractor at 100 to 200 staff, squarely in band, with a verified owner email. The posting is a team&#x27;s worth of scope, which is precisely the shape of an install engagement.</p>
+          <p class="lead-para"><strong>Why now:</strong> Four weeks unfilled is the window. Every week the seat stays empty, the workflows stay manual and the case for a fixed-timeline install gets stronger.</p>
+        </div>
+        <aside class="card-rail">
+          <p class="lead-para"><strong>The channel:</strong> Direct email to Chris Hardin, Owner and CEO, with Jeff Hardin as the alternate. Use the unicorn-hire angle: a month open means one person cannot cover this scope.</p>
+          <p class="lead-para"><strong>Watch for:</strong> Verify the posting is still live before outreach; a filled seat changes the angle from replace-the-hire to multiply-the-hire.</p>
+        </aside>
+      </div>
+      <blockquote class="note opener "><span class="note-tape tl" aria-hidden="true"></span><span class="note-tape tr" aria-hidden="true"></span><span class="opener-lead sk-accent">the suggested opener</span><p>Chris, your Software and AI Implementation Specialist posting has been open about a month, and reading it I understand why: it asks one person to implement estimating software, automate workflows across departments, deploy AI tools, and train staff. That is a team&#x27;s worth of scope. We install that stack for South Florida contractors on a fixed timeline, then hand your people the keys. If the unicorn has not shown up yet, I can walk you through exactly what the install covers.</p></blockquote>
+    </article>
+    <article class="card reveal">
+      <div class="card-ghost" aria-hidden="true">03</div>
+      
+      <div class="card-head">
+        <div class="card-head-copy">
+          <h3 class="prospect-name">Prestige International Insurance Group</h3>
+          <p class="meta-row "><span>Commercial trucking insurance, Tamarac FL</span><span class="meta-sep">/</span><span>Job posting</span><span class="meta-sep">/</span><span>Active 2026, exact post date unavailable</span></p>
+        </div>
+        <div class="score-stamp tilt-l"><b>92</b><span>/100 fit</span></div>
+      </div>
+      <div class="dim-strip"><span class="dim" role="img" aria-label="Pain 5 of 5"><b>Pain</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Fit 5 of 5"><b>Fit</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Timing 4 of 5"><b>Timing</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Reach 5 of 5"><b>Reach</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Evidence 4 of 5"><b>Evidence</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span></div>
+      <div class="card-cols">
+        <div class="card-main">
+          <p class="signal-para">Actively recruiting an AI Automation Engineer to build production-grade AI agents over shared mailboxes, PDFs, CRMs, and carrier portals, automating submissions, quoting, renewals, and endorsements. The posting reads like a statement of work for an agent build, written by the buyer.</p>
+          <p class="lead-para"><strong>The evidence:</strong> The listing specifies production-grade AI agents across shared mailboxes, PDFs, CRMs, and carrier portals, covering submissions, quoting, renewals, and endorsements end to end.
+            <a class="source-link" href="https://talents.vaia.com/companies/prestige-international-insurance-group-inc/florida/ai-automation-engineer-75009123/" target="_blank" rel="noreferrer">Source: AI Automation Engineer, Vaia Talents listing</a></p>
+          <p class="lead-para"><strong>Why it fits:</strong> A 67-person, women-owned agency (Insurance Journal Best Agency to Work For, 2024) with documented, repetitive workflows: exactly the raw material agents need. Verified owner email on file.</p>
+          <p class="lead-para"><strong>Why now:</strong> The req is active in 2026 and the workflows named in it are revenue workflows. Every week of manual submissions and renewals is measurable cost, so the urgency argument writes itself.</p>
+        </div>
+        <aside class="card-rail">
+          <p class="lead-para"><strong>The channel:</strong> Email Christina Downs, Owner and Founder, directly; office line as backup. The company trades as Prestige Trucking Insurance.</p>
+          <p class="lead-para"><strong>Watch for:</strong> The exact post date is unavailable, so verify the req is still open at send time before citing it as live.</p>
+        </aside>
+      </div>
+      <blockquote class="note opener "><span class="note-tape tl" aria-hidden="true"></span><span class="note-tape tr" aria-hidden="true"></span><span class="opener-lead sk-accent">the suggested opener</span><p>Christina, I came across your AI Automation Engineer posting: production-grade agents over shared mailboxes, PDFs, CRMs, and carrier portals, automating submissions, quoting, renewals, and endorsements. That is precisely the kind of build we deliver for South Florida operators, and trucking insurance is a strong fit because the workflows are already documented. Happy to show you a working submissions agent before you commit a full-time salary to the problem. Would a short call this week be useful?</p></blockquote>
+    </article>
+    <article class="card reveal">
+      <div class="card-ghost" aria-hidden="true">04</div>
+      
+      <div class="card-head">
+        <div class="card-head-copy">
+          <h3 class="prospect-name">Pura Vida Miami</h3>
+          <p class="meta-row "><span>Healthy-lifestyle cafe brand, Miami HQ, 30-plus locations</span><span class="meta-sep">/</span><span>Job posting</span><span class="meta-sep">/</span><span>June 18, 2026</span></p>
+        </div>
+        <div class="score-stamp tilt-r"><b>91</b><span>/100 fit</span></div>
+      </div>
+      <div class="dim-strip"><span class="dim" role="img" aria-label="Pain 4 of 5"><b>Pain</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Fit 5 of 5"><b>Fit</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Timing 4 of 5"><b>Timing</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Reach 5 of 5"><b>Reach</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Evidence 5 of 5"><b>Evidence</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span></div>
+      <div class="card-cols">
+        <div class="card-main">
+          <p class="signal-para">Hiring a hands-on Director of AI Transformation across finance, marketing, legal, operations, and procurement, with the posting stating the director will personally be testing LLM prompts and configuring agentic workflows. It is a fractional-CAIO job description posted as a full-time seat, and it has been open about four weeks.</p>
+          <p class="lead-para"><strong>The evidence:</strong> The LinkedIn posting spans five departments and specifies hands-on prompt testing and agentic workflow configuration, the exact scope of a fractional AI leadership engagement.
+            <a class="source-link" href="https://www.linkedin.com/jobs/view/director-ai-transformation-at-pura-vida-miami-4430718742" target="_blank" rel="noreferrer">Source: Director, AI Transformation, LinkedIn Jobs</a></p>
+          <p class="lead-para"><strong>Why it fits:</strong> Thirty-plus locations but a lean corporate office, so the buying org is small and founder-led. Verified founder email on file. The roadmap-plus-build scope maps one to one onto an install.</p>
+          <p class="lead-para"><strong>Why now:</strong> Four weeks open on a director-level seat means the transformation is stalled at the job board. The comparison between a director salary and a fixed-scope engagement is most persuasive before a hire is made.</p>
+        </div>
+        <aside class="card-rail">
+          <p class="lead-para"><strong>The channel:</strong> Direct email to Omer Horev, Founder and CEO. Whole-roadmap-for-less-than-the-salary angle.</p>
+          <p class="lead-para"><strong>Watch for:</strong> Total headcount exceeds 500 once hourly staff are counted; qualify against the corporate team size, which is the real buying org.</p>
+        </aside>
+      </div>
+      <blockquote class="note opener "><span class="note-tape tl" aria-hidden="true"></span><span class="note-tape tr" aria-hidden="true"></span><span class="opener-lead sk-accent">the suggested opener</span><p>Omer, your Director of AI Transformation posting reads like a consulting scope: hands-on across finance, marketing, legal, ops, and procurement, personally testing prompts and configuring agentic workflows. Before you pay a director salary for that, it may be worth seeing what a fixed-scope install covers. We build the roadmap, ship the first working agents, and train your corporate team to run them. For a 30-plus location brand with a lean head office, that math usually wins. Open to comparing the two?</p></blockquote>
+    </article>
+    <article class="card reveal">
+      <div class="card-ghost" aria-hidden="true">05</div>
+      
+      <div class="card-head">
+        <div class="card-head-copy">
+          <h3 class="prospect-name">Ace Recovery Group</h3>
+          <p class="meta-row "><span>Commercial debt collection, Fort Lauderdale FL</span><span class="meta-sep">/</span><span>Job posting</span><span class="meta-sep">/</span><span>July 6, 2026</span></p>
+        </div>
+        <div class="score-stamp tilt-l"><b>89</b><span>/100 fit</span></div>
+      </div>
+      <div class="dim-strip"><span class="dim" role="img" aria-label="Pain 4 of 5"><b>Pain</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Fit 5 of 5"><b>Fit</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Timing 5 of 5"><b>Timing</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Reach 5 of 5"><b>Reach</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Evidence 4 of 5"><b>Evidence</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span></div>
+      <div class="card-cols">
+        <div class="card-main">
+          <p class="signal-para">Posted a Software Developer and Automation Engineer role on July 6, working directly with leadership to integrate AI platforms and LLMs into daily operations, build CRM tooling, and eliminate manual work. Small, fast-growing agency where the owner is the buyer.</p>
+          <p class="lead-para"><strong>The evidence:</strong> The posting states the engineer will work directly with leadership to integrate AI platforms and LLMs into daily operations and kill manual work across the shop.
+            <a class="source-link" href="https://www.linkedin.com/jobs/view/software-developer-automation-engineer-full-time-in-office-at-ace-recovery-group-4437474312" target="_blank" rel="noreferrer">Source: Software Developer / Automation Engineer, LinkedIn Jobs</a></p>
+          <p class="lead-para"><strong>Why it fits:</strong> Collections runs on scripts, demand letters, and compliance steps that are already written down, which is exactly the documented process an agent build needs. Verified owner email on file.</p>
+          <p class="lead-para"><strong>Why now:</strong> Posted one week before this report. Leadership is actively budgeting for automation right now, and a working pilot can land before a full-time engineer would clear onboarding.</p>
+        </div>
+        <aside class="card-rail">
+          <p class="lead-para"><strong>The channel:</strong> Direct email to Daniel Gold, Owner. Agents-on-your-SOPs pitch: collections is the most process-documented vertical in the set.</p>
+          <p class="lead-para"><strong>Watch for:</strong> Small and fast-growing; run a quick Sunbiz and website sanity check on company substance before investing in outreach.</p>
+        </aside>
+      </div>
+      <blockquote class="note opener "><span class="note-tape tl" aria-hidden="true"></span><span class="note-tape tr" aria-hidden="true"></span><span class="opener-lead sk-accent">the suggested opener</span><p>Daniel, I saw your posting for a developer to work directly with leadership and integrate AI platforms and LLMs into daily operations. Collections is one of the best fits we see for this: scripts, demand letters, and compliance steps are already written down, which is exactly what agents need to perform reliably. We install agents on your existing procedures and CRM, on a fixed scope, so you get working automation while you keep hiring. Worth a short call this week?</p></blockquote>
+    </article>
+    <article class="card reveal">
+      <div class="card-ghost" aria-hidden="true">06</div>
+      <span class="tape card-note tilt-l2">Our exact stack</span>
+      <div class="card-head">
+        <div class="card-head-copy">
+          <h3 class="prospect-name">Mayersohn Law Group, P.A.</h3>
+          <p class="meta-row "><span>Boutique law firm, Fort Lauderdale FL</span><span class="meta-sep">/</span><span>Job posting</span><span class="meta-sep">/</span><span>Posted about July 1, 2026, confirmed active July 13</span></p>
+        </div>
+        <div class="score-stamp tilt-r"><b>88</b><span>/100 fit</span></div>
+      </div>
+      <div class="dim-strip"><span class="dim" role="img" aria-label="Pain 4 of 5"><b>Pain</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Fit 5 of 5"><b>Fit</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Timing 5 of 5"><b>Timing</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Reach 5 of 5"><b>Reach</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span><span class="dim" role="img" aria-label="Evidence 5 of 5"><b>Evidence</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span></div>
+      <div class="card-cols">
+        <div class="card-main">
+          <p class="signal-para">Hiring an Automation and Marketing Specialist at 25 to 27 dollars an hour to run GoHighLevel funnels, marketing using Claude, and Google Ads and LSA tracking. The posting names our exact stack, tool for tool, as an hourly job.</p>
+          <p class="lead-para"><strong>The evidence:</strong> The listing, posted around July 1 and confirmed active July 13, asks for GoHighLevel funnel management, marketing using Claude, and Google Ads and Local Services Ads tracking in one hourly role.
+            <a class="source-link" href="https://www.simplyhired.com/job/6gjtl-uQRAYsZwxwmFOs_EhajpYP1gphDFZBJY7TgL62tOWzN3L_2A" target="_blank" rel="noreferrer">Source: Automation and Marketing Specialist, SimplyHired listing</a></p>
+          <p class="lead-para"><strong>Why it fits:</strong> Woman-owned, AV-rated firm of roughly 10 to 25 staff. The stack in the posting is the stack we run daily, so the role-as-a-service pitch requires zero translation. Verified direct email on file.</p>
+          <p class="lead-para"><strong>Why now:</strong> Confirmed active two days before this report. An hourly hire at this rate will churn; catching the firm before a bad hire saves them a cycle and positions the install as the safer path.</p>
+        </div>
+        <aside class="card-rail">
+          <p class="lead-para"><strong>The channel:</strong> Direct email to Leah Mayersohn, President and Director. Role-as-a-service angle with a light retainer; natural marketing-retainer cross-sell.</p>
+          <p class="lead-para"><strong>Watch for:</strong> Small firm, small budget. Pitch the install plus a light retainer rather than the full engagement.</p>
+        </aside>
+      </div>
+      <blockquote class="note opener "><span class="note-tape tl" aria-hidden="true"></span><span class="note-tape tr" aria-hidden="true"></span><span class="opener-lead sk-accent">the suggested opener</span><p>Leah, your Automation and Marketing Specialist posting lists GoHighLevel funnels, marketing using Claude, and Google Ads tracking. That is our exact stack, and it is a lot to ask of one hourly hire. We run that role as a service for South Florida firms: the funnels, the automation, and the reporting, installed and managed for less than a salary. If the role is still open, I can show you what that looks like on a 20-minute call.</p></blockquote>
+    </article>
+    <article class="card reveal">
+      <div class="card-ghost" aria-hidden="true">07</div>
+      
+      <div class="card-head">
+        <div class="card-head-copy">
+          <h3 class="prospect-name">WAI Global</h3>
+          <p class="meta-row "><span>Automotive aftermarket manufacturing and distribution, Miramar FL</span><span class="meta-sep">/</span><span>Job posting</span><span class="meta-sep">/</span><span>July 3, 2026</span></p>
+        </div>
+        <div class="score-stamp tilt-l"><b>87</b><span>/100 fit</span></div>
+      </div>
+      <div class="dim-strip"><span class="dim" role="img" aria-label="Pain 4 of 5"><b>Pain</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Fit 4 of 5"><b>Fit</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Timing 4 of 5"><b>Timing</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Reach 4 of 5"><b>Reach</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Evidence 5 of 5"><b>Evidence</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span></div>
+      <div class="card-cols">
+        <div class="card-main">
+          <p class="signal-para">Hiring a Director of Enterprise AI Automation and Transformation, posted around July 3, covering use-case intake, governance, ROI tracking, agents, and knowledge retrieval. The job description is a fractional chief AI officer scope published as a full-time req.</p>
+          <p class="lead-para"><strong>The evidence:</strong> The posting enumerates use-case intake, governance frameworks, ROI tracking, agent deployment, and knowledge retrieval, the full operating system of an enterprise AI program.
+            <a class="source-link" href="https://www.simplyhired.com/job/7XDPkgxx8qXqi9YgAETa4va_xOXg1x_hx6tGCQBLb9pXQAy2N-81Xw" target="_blank" rel="noreferrer">Source: Director, Enterprise AI Automation &amp; Transformation, SimplyHired listing</a></p>
+          <p class="lead-para"><strong>Why it fits:</strong> 300 to 500 employees, the top edge of the band, with a verified CEO email and a CEO who has been at the company since 2006, so institutional buy-in is concentrated. Director searches at this level routinely run months.</p>
+          <p class="lead-para"><strong>Why now:</strong> The seat is empty and the roadmap waits on it. Bridging the gap now means the eventual director inherits a running program, an angle that works whether or not they hire.</p>
+        </div>
+        <aside class="card-rail">
+          <p class="lead-para"><strong>The channel:</strong> LinkedIn to the CEO, CIO, or VP of IT, then email Ryan Moul, CEO. Bridge-or-replace the six-figure director hire.</p>
+          <p class="lead-para"><strong>Watch for:</strong> At the top edge of the size band and the role is onsite in Miramar; expect a formal procurement process rather than an owner handshake.</p>
+        </aside>
+      </div>
+      <blockquote class="note opener "><span class="note-tape tl" aria-hidden="true"></span><span class="note-tape tr" aria-hidden="true"></span><span class="opener-lead sk-accent">the suggested opener</span><p>Ryan, WAI&#x27;s posting for a Director of Enterprise AI Automation and Transformation covers use-case intake, governance, ROI tracking, agents, and knowledge retrieval. Searches at that level routinely run six months, and the roadmap waits while the seat is empty. We act as the bridge: stand up governance, ship the first agent use cases, and document everything so your eventual director inherits a running program instead of a blank page. Open to a conversation about covering the gap?</p></blockquote>
+    </article>
+    <article class="card reveal">
+      <div class="card-ghost" aria-hidden="true">08</div>
+      
+      <div class="card-head">
+        <div class="card-head-copy">
+          <h3 class="prospect-name">VSS Group</h3>
+          <p class="meta-row "><span>Vehicle protection products, Deerfield Beach FL</span><span class="meta-sep">/</span><span>Job posting</span><span class="meta-sep">/</span><span>Active July 2026</span></p>
+        </div>
+        <div class="score-stamp tilt-r"><b>87</b><span>/100 fit</span></div>
+      </div>
+      <div class="dim-strip"><span class="dim" role="img" aria-label="Pain 4 of 5"><b>Pain</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Fit 4 of 5"><b>Fit</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Timing 4 of 5"><b>Timing</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Reach 3 of 5"><b>Reach</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq"></i><i class="sq"></i></span></span><span class="dim" role="img" aria-label="Evidence 5 of 5"><b>Evidence</b><span class='sqs'><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i><i class="sq on"></i></span></span></div>
+      <div class="card-cols">
+        <div class="card-main">
+          <p class="signal-para">Hiring an onsite AI and BI Engineer at 95 to 115 thousand dollars to put a natural-language layer on their Odoo ERP: agents so business users can query live data in plain English, plus automated reporting. Private-equity ownership since 2023 means measurable AI progress is likely a board-level expectation.</p>
+          <p class="lead-para"><strong>The evidence:</strong> The Indeed posting specifies a natural-language layer over the Odoo ERP with agent-based querying for business users and automated reporting, at a posted salary band of 95 to 115 thousand dollars.
+            <a class="source-link" href="https://www.indeed.com/viewjob?jk=98e6aef879b6c54f" target="_blank" rel="noreferrer">Source: AI and BI Engineer, Indeed listing</a></p>
+          <p class="lead-para"><strong>Why it fits:</strong> The deliverable in the posting, talk to your ERP and automated reporting, is a bounded, demonstrable build. A working pilot on their data is a stronger proof than any interview loop.</p>
+          <p class="lead-para"><strong>Why now:</strong> Active in July with a posted salary band, so budget is committed. PE sponsors want progress on an annual clock, and a fixed-scope install is the fastest defensible line item.</p>
+        </div>
+        <aside class="card-rail">
+          <p class="lead-para"><strong>The channel:</strong> Email Bryan Grobler, CFO, with LinkedIn to the managing partner as a parallel track. Expect a professionalized, Microsoft-leaning buying process.</p>
+          <p class="lead-para"><strong>Watch for:</strong> The posting names a specific Microsoft toolchain, so expect a Microsoft-stack conversation; qualify tooling flexibility early before proposing an alternative build.</p>
+        </aside>
+      </div>
+      <blockquote class="note opener "><span class="note-tape tl" aria-hidden="true"></span><span class="note-tape tr" aria-hidden="true"></span><span class="opener-lead sk-accent">the suggested opener</span><p>Bryan, I read your AI and BI Engineer posting: a natural-language layer on Odoo so business users can query live data, plus automated reporting. We build exactly this for South Florida operators, and we can have a working pilot on your data before a new hire would finish onboarding. If your sponsor is pressing for measurable AI progress this year, a fixed-scope install is the fastest defensible line item. Worth 20 minutes to see a live demo?</p></blockquote>
+    </article></div>
+  </section>
+
+  <!-- 6. Repeated patterns -->
+  <section class="band patterns-sec">
+    <div class="wrap">
+      <header class="sec-row sec-row-light"><span class="sec-num" aria-hidden="true">05</span><h2 class="sec-head">Signals that repeat</h2></header>
+      <ol class="patterns">
+      <li class="pattern reveal">
+        <span class="pattern-num" aria-hidden="true">01</span>
+        <div class="pattern-copy">
+          <h3>The hire is posted before the strategy exists</h3>
+          <p>Seven of eight targets are trying to hire one person to own AI end to end, from roadmap to build to training, which is a strategy problem wearing a job posting.</p>
+        </div>
+        <div class="pattern-count"><strong>7</strong><span>of 8 targets</span></div>
+      </li>
+      <li class="pattern reveal">
+        <span class="pattern-num" aria-hidden="true">02</span>
+        <div class="pattern-copy">
+          <h3>Job postings name our exact stack</h3>
+          <p>Claude, GoHighLevel, agent workflows, and automated reporting appear verbatim in the postings; the market is writing our statement of work for us.</p>
+        </div>
+        <div class="pattern-count"><strong>4</strong><span>of 8 targets</span></div>
+      </li>
+      <li class="pattern reveal">
+        <span class="pattern-num" aria-hidden="true">03</span>
+        <div class="pattern-copy">
+          <h3>SOP-heavy operations dominate the list</h3>
+          <p>Insurance, collections, construction, law, and refrigeration all run on documented process, which is the raw material working agents are built from.</p>
+        </div>
+        <div class="pattern-count"><strong>6</strong><span>of 8 targets</span></div>
+      </li>
+      <li class="pattern reveal">
+        <span class="pattern-num" aria-hidden="true">04</span>
+        <div class="pattern-copy">
+          <h3>Junior budgets carry architect scope</h3>
+          <p>Postings priced from 25 dollars an hour to the low six figures ask for work that needs senior architecture; whoever they hire will struggle alone, and that is the opening.</p>
+        </div>
+        <div class="pattern-count"><strong>3</strong><span>of 8 targets</span></div>
+      </li>
+      <li class="pattern reveal">
+        <span class="pattern-num" aria-hidden="true">05</span>
+        <div class="pattern-copy">
+          <h3>Everything sits within an hour of the 561</h3>
+          <p>Every target is in the Palm Beach to Miami corridor, so in-person installs, local references, and same-week site visits are all on the table.</p>
+        </div>
+        <div class="pattern-count"><strong>8</strong><span>of 8 targets</span></div>
+      </li></ol>
+    </div>
+  </section>
+
+  <!-- 7. Seven-day plan -->
+  <section class="wrap plan-sec">
+    <header class="sec-row"><span class="sec-num" aria-hidden="true">06</span><h2 class="sec-head">The seven-day plan</h2></header>
+    
+      <p class="plan-angle">Install versus hire: every target is already budgeting for this work, so the pitch is speed and certainty, not education.</p>
+      <div class="day-strip"><div class="day-cell"><span class="day-label">Day 1</span><p>Email the three owner-direct targets: Excell, Straticon, Prestige. Cite the specific posting in the first line.</p></div><div class="day-cell"><span class="day-label">Day 2</span><p>Founder and CEO touches to Pura Vida, Ace Recovery, and Mayersohn with the same posting-first structure.</p></div><div class="day-cell"><span class="day-label">Day 3</span><p>LinkedIn outreach to WAI and VSS leadership. Connect and reference the req before any pitch.</p></div><div class="day-cell"><span class="day-label">Day 4</span><p>Verify every posting is still live. Pull any target whose req closed and switch to the fallback angle.</p></div><div class="day-cell"><span class="day-label">Day 5</span><p>Phone follow-up on round one where a public line exists; office lines beat inboxes for family-run shops.</p></div><div class="day-cell"><span class="day-label">Day 6</span><p>Second email touch to non-responders with one new proof point, never a repeat of touch one.</p></div><div class="day-cell"><span class="day-label">Day 7</span><p>Book discovery calls, log every reply, and hand the refreshed shortlist to the next report cycle.</p></div></div>
+      <div class="plan-foot">
+        <p class="lead-para"><strong>First step:</strong> Lead every touch with the target&#x27;s own job posting. It proves the budget exists and makes the first line specific to them.</p>
+        <p class="lead-para"><strong>Success looks like:</strong> Three discovery calls booked from eight targets inside the seven-day window.</p>
+        <p class="lead-para"><strong>The scope:</strong> Company signals only: job postings, trade and local press, reviews, and public business directories across Palm Beach, Broward, and Miami-Dade counties, 90-day window</p>
+      </div>
+  </section>
+
+  <!-- 8. Methodology & limits -->
+  <section class="band">
+    <div class="wrap">
+      <h2 class="method-head">Methodology and limits</h2>
+      <div class="method-grid">
+        <div>
+          <p class="lead-para"><strong>How this was built:</strong> Every prospect in this report was surfaced from commercial public sources: job postings on Indeed, SimplyHired, LinkedIn, and company career pages; trade and local press including the South Florida Business Journal and industry publications; company websites and reviews; and public business directories. Contact details were checked against public records and directory data at report time. No private data was accessed and no outreach was sent in the production of this report.</p>
+        </div>
+        <div>
+          <ul><li>Job postings close without notice. Verify each req is still live on the day of outreach; a filled role changes the angle, not the target.</li><li>Scores reflect public signal strength, not confirmed budgets. A posted salary band is evidence of intent, not a guaranteed spend.</li><li>Contact emails were verified against public directories at report time; deliverability can still change. Confirm before high-effort touches.</li><li>Company sizes are estimates from public directories and press. Two targets sit at the top edge of the 50-to-500 band.</li><li>Signal dates in this set range from mid-June to July 10, 2026. Older signals carry a staleness risk noted in each card&#x27;s caution line.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Close -->
+  <footer class="wrap" style="padding:88px 44px 104px;max-width:1240px">
+    <div class="close-cta">
+      <div>
+        <h2 class="sk-headline close-head">Every signal here<br>expires. Move first.</h2>
+        <div class="squiggle-wrap close-squiggle"><svg class="squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 2, 52 11, 80 6 S 134 3, 162 8 S 204 4, 218 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+      </div>
+      <a class="stk stk-orange tilt-r2 cta-stk" href="https://transform.561media.com">Book the install</a>
+    </div>
+    <div class="sk-foot">
+      <span class="close-foot">561 Media, Delray Beach FL</span>
+      <a class="sk-url" href="https://transform.561media.com">transform.561media.com</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    /* Safety sweep: reveal anything in or above the viewport even if the
+       observer misses it (deep links, scrollbar jumps, End key). A report
+       must never show a blank section. */
+    function sweep() {
+      var limit = window.innerHeight + 200;
+      document.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < limit && r.bottom > -200) { el.classList.add('in'); }
+      });
+    }
+    window.addEventListener('scroll', sweep, { passive: true });
+    window.addEventListener('resize', sweep, { passive: true });
+    setInterval(sweep, 800);
+    sweep();
+  })();
+  </script>
+</body>
+</html>

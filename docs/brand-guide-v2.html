@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>561 Media Brand System v2</title>
+<meta name="description" content="The 561 Media house design system: sticker collage plus dossier layer. Approved 7/14/2026.">
+<link rel="stylesheet" href="https://use.typekit.net/vmt1ngp.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   561 MEDIA BRAND SYSTEM v2
+   Inlined from ~/561-design-kit/ so this page is self-contained.
+     1. sticker.css   (the "Option B" collage kit)
+     2. dossier.css   (v2, the house standard, sits on top)
+     3. bg-*          page chrome for this document only
+     4. dz-btn/field  PROPOSED kit additions, see section 07
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────── 1. sticker.css ───────────────────────── */
+:root {
+  --sk-navy: #1a3648;
+  --sk-orange: #ec6a2a;
+  --sk-amber: #ff8400;
+  --sk-sky: #54baf8;
+  --sk-blue: #2d6b97;
+  --sk-cobalt: #2540ff;
+  --sk-lime: #c2f53f;
+  --sk-cream: #f1f1e6;
+  --sk-disp: "obviously-narrow", "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+.graph-paper {
+  background-color: var(--sk-cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26, 54, 72, 0.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(26, 54, 72, 0.05) 0 1px, transparent 1px 46px);
+}
+.graph-grid {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26, 54, 72, 0.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(26, 54, 72, 0.05) 0 1px, transparent 1px 46px);
+}
+.graph-grid-light {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 46px);
+}
+
+.sk-headline {
+  font-family: var(--sk-disp);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.sk-accent {
+  font-family: var(--sk-disp);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--sk-cobalt);
+}
+.sk-kicker {
+  font-family: var(--sk-disp);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  font-family: var(--sk-disp);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+  border: 5px solid #fff;
+  box-shadow: 0 12px 28px rgba(26, 54, 72, 0.24);
+}
+.stk-thick { border-width: 7px; }
+
+/* sticker.css also ships .stk.pill / .stk.tag / .stk.oval. All three are
+ * DEPRECATED (rounded corners are banned) and are deliberately omitted here
+ * so this guide never carries the shapes it forbids. The flatten rule in the
+ * dossier layer below neutralizes them wherever legacy markup still uses them. */
+
+.stk-navy { background: var(--sk-navy); }
+.stk-orange { background: var(--sk-orange); }
+.stk-amber { background: var(--sk-amber); }
+.stk-cobalt { background: var(--sk-cobalt); }
+.stk-blue { background: var(--sk-blue); }
+.stk-sky { background: var(--sk-sky); color: var(--sk-navy); }
+.stk-lime { background: var(--sk-lime); color: var(--sk-navy); }
+.stk-white { background: #fff; color: var(--sk-navy); }
+
+.tilt-l { transform: rotate(-7deg); }
+.tilt-r { transform: rotate(7deg); }
+.tilt-l2 { transform: rotate(-10deg); }
+.tilt-r2 { transform: rotate(10deg); }
+
+.sk-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--sk-disp);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-top: 2px solid var(--sk-navy);
+  padding-top: 16px;
+}
+.sk-foot .sk-url { color: var(--sk-orange); }
+
+/* ───────────────────────── 2. dossier.css ───────────────────────── */
+:root {
+  --dz-body: "acumin-pro", "Helvetica Neue", Arial, sans-serif;
+  --dz-rule: rgba(26, 54, 72, 0.3);
+  --dz-rule-light: rgba(241, 241, 230, 0.32);
+  --dz-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.dz-page { margin: 0; color: var(--sk-navy); font-family: var(--dz-body); font-weight: 400; font-size: 17px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+.dz-page *, .dz-page *::before, .dz-page *::after { box-sizing: border-box; }
+.dz-page h1, .dz-page h2, .dz-page h3, .dz-page p, .dz-page ul, .dz-page ol, .dz-page blockquote, .dz-page figure { margin: 0; padding: 0; }
+.dz-page a { color: var(--sk-cobalt); }
+
+.dz-page .dz-lead { margin-top: 16px; }
+.dz-page .dz-meta { margin-top: 10px; }
+.dz-page .dz-cover-line { margin-top: 18px; }
+.dz-page .dz-prepared { margin-top: 56px; }
+.dz-page .dz-note { margin-top: 44px; padding: 34px 38px 30px; }
+.dz-page .dz-strip-foot .dz-lead { margin-top: 0; }
+.dz-page .dz-card-main > .dz-body-lg:first-child,
+.dz-page .dz-card-main > .dz-lead:first-child,
+.dz-page .dz-card-rail .dz-lead:first-child { margin-top: 0; }
+.dz-page a.stk { color: #fff; }
+.dz-page a.stk-lime, .dz-page a.stk-sky, .dz-page a.stk-white, .dz-page a.stk-cream { color: var(--sk-navy); }
+
+.dz-wrap { max-width: 1240px; margin: 0 auto; padding: 0 44px; }
+.dz-section { padding: 104px 0; }
+@media (max-width: 760px) { .dz-section { padding: 60px 0; } .dz-wrap { padding: 0 20px; } }
+
+.dz-band { background-color: var(--sk-navy); color: var(--sk-cream); }
+.dz-band a { color: var(--sk-cream); }
+
+.stk.dz-square { border-radius: 0; padding: 16px 24px; line-height: 1.05; }
+.stk-cream { background: var(--sk-cream); color: var(--sk-navy); }
+.dz-page .stk, .dz-page .stk.pill, .dz-page .stk.tag, .dz-page .stk.oval { border-radius: 0; }
+
+.dz-page .tilt-l { transform: rotate(-6deg); }
+.dz-page .tilt-r { transform: rotate(5deg); }
+.dz-page .tilt-l2 { transform: rotate(-3.5deg); }
+.dz-page .tilt-r2 { transform: rotate(7deg); }
+
+.dz-tape {
+  display: inline-block; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--sk-navy); background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 5px 12px rgba(26, 54, 72, 0.16); padding: 10px 26px;
+  clip-path: polygon(1.5% 0, 98.5% 5%, 100% 86%, 97% 100%, 2.5% 95%, 0 14%);
+}
+
+.dz-stamp {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; flex: none; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  width: 124px; height: 124px; color: #fff; background: var(--sk-cobalt); border: 5px solid #fff;
+  box-shadow: 0 14px 30px rgba(26, 54, 72, 0.26), inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+.dz-stamp b { font-size: 56px; line-height: 0.85; }
+.dz-stamp span { font-size: 12.5px; letter-spacing: 0.08em; }
+.dz-stamp-lime { background: var(--sk-lime); color: var(--sk-navy); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(26, 54, 72, 0.35); }
+@media (max-width: 860px) {
+  .dz-stamp { width: 96px; height: 96px; border-width: 4px; }
+  .dz-stamp b { font-size: 42px; }
+  .dz-stamp span { font-size: 11px; }
+}
+
+.dz-sec-row { display: flex; align-items: flex-end; gap: 26px; border-top: 3px solid currentColor; padding-top: 26px; margin-bottom: 56px; }
+.dz-sec-num {
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.78;
+  font-size: clamp(4.4rem, 8.5vw, 7.5rem);
+  color: transparent; -webkit-text-stroke: 2.5px rgba(26, 54, 72, 0.55);
+}
+.dz-sec-row-light .dz-sec-num { -webkit-text-stroke: 2.5px rgba(241, 241, 230, 0.6); }
+.dz-sec-head {
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.88; letter-spacing: -0.005em;
+  text-transform: uppercase; font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+}
+@media (max-width: 600px) { .dz-sec-row { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 36px; } }
+
+.dz-lead { margin-top: 16px; font-size: 16.5px; }
+.dz-lead strong { font-weight: 700; }
+.dz-body-lg { font-size: 18px; line-height: 1.6; }
+.dz-source-link { font-weight: 700; text-decoration-thickness: 2px; word-break: break-word; }
+
+.dz-meta { font-family: var(--sk-disp); font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 10px; }
+.dz-meta-sep { margin: 0 10px; opacity: 0.45; }
+.dz-meta-light { color: rgba(241, 241, 230, 0.82); }
+
+.dz-verdict { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; line-height: 1.12; font-size: clamp(2.1rem, 4.4vw, 3.6rem); max-width: 1160px; }
+.dz-chip { font-style: italic; color: var(--sk-cobalt); background: var(--sk-cream); padding: 0 0.16em; text-transform: uppercase; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+.dz-stat-row { display: flex; align-items: flex-end; gap: 12px; margin-top: 64px; flex-wrap: wrap; }
+.dz-stat-arrow { color: var(--sk-lime); transform: rotate(24deg); margin: 0 6px -10px 0; }
+.dz-stat-stickers { display: flex; gap: 48px; flex-wrap: wrap; align-items: center; }
+.dz-stat-stk { flex-direction: column; gap: 6px; padding: 22px 32px; font-size: 16px; }
+.dz-stat-stk b { display: block; font-size: 58px; line-height: 0.9; }
+.dz-stat-stk b.dz-stat-sm { font-size: 30px; line-height: 1; max-width: 210px; }
+@media (max-width: 760px) { .dz-stat-stickers { gap: 30px; } .dz-stat-arrow { display: none; } }
+
+.dz-doodle { display: block; width: 150px; height: 96px; }
+.dz-squiggle { display: block; width: 100%; height: 12px; }
+
+.dz-cover { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 44px 44px 48px; overflow: hidden; }
+@media (max-width: 760px) { .dz-cover { padding: 28px 20px 32px; } }
+.dz-cover-top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; }
+.dz-cover-brand { font-size: 26px; letter-spacing: 0.02em; }
+.dz-cover-doc { font-size: 16px; letter-spacing: 0.08em; }
+.dz-cover-main { position: relative; flex: 1; padding: 64px 0 40px; }
+.dz-cover-ghost {
+  position: absolute; top: -6%; right: -3%; z-index: 0; pointer-events: none;
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.78;
+  font-size: clamp(15rem, 30vw, 27rem); transform: rotate(5deg);
+  color: transparent; -webkit-text-stroke: 3px rgba(26, 54, 72, 0.24);
+}
+.dz-cover-h1 { position: relative; z-index: 1; font-size: clamp(4.6rem, 12vw, 11rem); color: var(--sk-navy); }
+.dz-cover-line { position: relative; z-index: 1; font-size: clamp(1.8rem, 3.8vw, 3rem); margin-top: 18px; text-transform: none; }
+.dz-cover-squiggle { color: var(--sk-orange); max-width: 420px; margin-top: 6px; }
+.dz-cover-arrow { position: absolute; z-index: 1; left: 43%; top: 22%; color: var(--sk-cobalt); transform: rotate(-12deg); }
+.dz-cover-arrow-2 { position: absolute; z-index: 1; right: 26%; bottom: 0; color: var(--sk-orange); transform: rotate(28deg); }
+.dz-cluster { position: absolute; z-index: 2; right: 0; top: 35%; width: min(520px, 44vw); display: flex; flex-direction: column; align-items: flex-start; }
+.dz-cluster .dz-tape { font-size: 18px; }
+.dz-cluster .stk { font-size: 25px; }
+.dz-cluster > *:nth-child(1) { margin-left: 6%; }
+.dz-cluster > *:nth-child(2) { margin-left: 36%; margin-top: -16px; }
+.dz-cluster > *:nth-child(3) { margin-left: 0; margin-top: 14px; }
+.dz-cluster > *:nth-child(4) { margin-left: 42%; margin-top: -20px; }
+.dz-cluster > *:nth-child(5) { margin-left: 14%; margin-top: 16px; }
+.dz-prepared { position: relative; z-index: 1; margin-top: 56px; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 19px; letter-spacing: 0.05em; }
+.dz-prepared .sk-accent { text-transform: none; font-size: 1.25em; margin-left: 6px; }
+@media (max-width: 900px) {
+  .dz-cover { min-height: 0; }
+  .dz-cover-ghost { font-size: 11rem; top: 0; right: -4%; }
+  .dz-cover-arrow, .dz-cover-arrow-2 { display: none; }
+  .dz-cluster { position: static; width: 100%; margin-top: 40px; flex-direction: row; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .dz-cluster > * { margin: 0 !important; }
+}
+
+.dz-cards { display: flex; flex-direction: column; gap: 72px; }
+.dz-card { position: relative; background: #fff; border: 2px solid var(--sk-navy); padding: 46px 52px 42px; box-shadow: 0 18px 44px rgba(26, 54, 72, 0.12); }
+.dz-card-ghost {
+  position: absolute; top: -22px; right: 150px; z-index: 0; pointer-events: none;
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.8; font-size: 290px;
+  color: transparent; -webkit-text-stroke: 2px rgba(26, 54, 72, 0.17);
+}
+.dz-card-note { position: absolute; top: -20px; left: 52px; z-index: 3; font-size: 17px; }
+.dz-card .dz-stamp { margin-top: -78px; margin-right: 6px; }
+.dz-card-head { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.dz-card-head-copy { max-width: 72%; }
+.dz-card-title { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; line-height: 0.9; font-size: clamp(2.4rem, 4vw, 3.4rem); }
+.dz-card-cols { position: relative; z-index: 1; display: grid; grid-template-columns: 8fr 4fr; gap: 48px; margin-top: 26px; }
+.dz-card-main > .dz-body-lg:first-child, .dz-card-main > .dz-lead:first-child { margin-top: 0; }
+.dz-card-rail { border-left: 1px solid var(--dz-rule); padding-left: 34px; }
+.dz-card-rail .dz-lead:first-child { margin-top: 0; }
+@media (max-width: 860px) {
+  .dz-card { padding: 28px 22px; }
+  .dz-card-ghost { font-size: 130px; right: 8px; }
+  .dz-card .dz-stamp { margin-top: -52px; }
+  .dz-card-head { gap: 14px; }
+  .dz-card-head-copy { max-width: calc(100% - 112px); }
+  .dz-card-cols { grid-template-columns: 1fr; gap: 8px; }
+  .dz-card-rail { border-left: 0; padding-left: 0; margin-top: 14px; }
+  .dz-card-note { left: 16px; }
+}
+
+.dz-dim-strip { display: flex; flex-wrap: wrap; gap: 10px 34px; border-top: 1px solid var(--dz-rule); border-bottom: 1px solid var(--dz-rule); padding: 13px 0; margin-top: 26px; }
+.dz-dim { display: inline-flex; align-items: center; gap: 9px; }
+.dz-dim b { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 0.05em; }
+.dz-sqs { display: inline-flex; gap: 3px; }
+.dz-sq { width: 11px; height: 11px; border: 1.5px solid var(--sk-navy); display: inline-block; }
+.dz-sq.on { background: var(--sk-cobalt); border-color: var(--sk-cobalt); }
+.dz-dim-light { border-color: rgba(241, 241, 230, 0.35); }
+.dz-dim-light .dz-sq { border-color: var(--sk-cream); }
+.dz-dim-light .dz-sq.on { background: var(--sk-lime); border-color: var(--sk-lime); }
+
+.dz-note { position: relative; background: #fff; color: var(--sk-navy); border: 1px solid rgba(26, 54, 72, 0.5); padding: 34px 38px 30px; box-shadow: 0 16px 36px rgba(26, 54, 72, 0.18); margin-top: 44px; transform: rotate(-0.7deg); }
+.dz-note-tape { position: absolute; width: 104px; height: 32px; background: rgba(241, 241, 230, 0.92); box-shadow: 0 4px 9px rgba(26, 54, 72, 0.22); clip-path: polygon(2% 0, 98% 6%, 100% 84%, 97% 100%, 3% 94%, 0 16%); }
+.dz-note-tape-l { top: -15px; left: -26px; transform: rotate(-36deg); }
+.dz-note-tape-r { top: -15px; right: -26px; transform: rotate(36deg); }
+.dz-note-lead { display: block; font-size: 1.45rem; margin-bottom: 10px; text-transform: none; }
+.dz-note p { font-size: 17px; line-height: 1.6; }
+.dz-note-quoted::before { content: "\201C"; font-family: var(--sk-disp); font-weight: 700; color: var(--sk-cobalt); margin-right: 2px; }
+.dz-note-quoted::after { content: "\201D"; font-family: var(--sk-disp); font-weight: 700; color: var(--sk-cobalt); margin-left: 2px; }
+
+.dz-patterns { list-style: none; }
+.dz-pattern { display: grid; grid-template-columns: 150px 1fr 190px; gap: 36px; align-items: center; padding: 36px 0; border-top: 1px solid var(--dz-rule-light); }
+.dz-pattern:last-child { border-bottom: 1px solid var(--dz-rule-light); }
+@media (max-width: 760px) { .dz-pattern { grid-template-columns: 80px 1fr; gap: 16px; } .dz-pattern-count { grid-column: 2; text-align: left; } }
+.dz-pattern-num {
+  font-family: var(--sk-disp); font-weight: 700; line-height: 0.8; font-size: clamp(4rem, 7vw, 6.4rem);
+  color: transparent; -webkit-text-stroke: 2px rgba(241, 241, 230, 0.5);
+}
+.dz-pattern-copy h3 { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1; }
+.dz-pattern-copy p { margin-top: 8px; font-size: 16.5px; max-width: 640px; }
+.dz-pattern-count { text-align: right; }
+.dz-pattern-count strong { font-family: var(--sk-disp); font-weight: 700; font-size: clamp(3rem, 5vw, 4.4rem); line-height: 0.85; color: var(--sk-lime); display: block; }
+.dz-pattern-count span { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 0.06em; opacity: 0.85; }
+
+.dz-strip-angle { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.04; max-width: 980px; margin-bottom: 48px; }
+.dz-day-strip { display: grid; grid-template-columns: repeat(7, 1fr); }
+.dz-day-strip-5 { grid-template-columns: repeat(5, 1fr); }
+.dz-day-strip-6 { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 900px) { .dz-day-strip, .dz-day-strip-5, .dz-day-strip-6 { grid-template-columns: 1fr; } }
+.dz-day-cell { border-top: 3px solid var(--sk-navy); border-left: 1px solid var(--dz-rule); padding: 16px 14px 0; min-height: 190px; }
+.dz-day-cell:first-child { border-left: 0; }
+@media (max-width: 900px) { .dz-day-cell { border-left: 0; min-height: 0; padding-bottom: 16px; } }
+.dz-day-label { display: block; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 1.7rem; line-height: 0.9; margin-bottom: 10px; }
+.dz-day-cell p { font-size: 14px; line-height: 1.5; }
+.dz-band .dz-day-cell { border-top-color: var(--sk-cream); border-left-color: var(--dz-rule-light); }
+.dz-strip-foot { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; margin-top: 52px; border-top: 1px solid var(--dz-rule); padding-top: 26px; }
+.dz-band .dz-strip-foot { border-top-color: var(--dz-rule-light); }
+@media (max-width: 760px) { .dz-strip-foot { grid-template-columns: 1fr; gap: 6px; } }
+.dz-strip-foot .dz-lead { margin-top: 0; font-size: 15.5px; }
+
+.dz-rule-list { list-style: none; }
+.dz-rule-list li { padding: 13px 0; border-top: 1px solid var(--dz-rule); }
+.dz-rule-list li:first-child { border-top: 0; padding-top: 0; }
+.dz-band .dz-rule-list li { border-top-color: var(--dz-rule-light); }
+.dz-price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.dz-price-row b { font-family: var(--sk-disp); font-weight: 700; font-size: 1.5rem; white-space: nowrap; }
+.dz-price-total { border-top: 3px solid var(--sk-navy) !important; }
+.dz-price-total b { font-size: 2.2rem; color: var(--sk-cobalt); }
+
+.dz-edge-label {
+  position: fixed; left: 10px; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  font-size: 13px; letter-spacing: 0.22em;
+  color: var(--sk-cream); opacity: 0.38; mix-blend-mode: difference;
+  pointer-events: none; z-index: 40; white-space: nowrap;
+}
+@media (max-width: 1120px) { .dz-edge-label { display: none; } }
+
+.dz-close-cta { display: flex; justify-content: space-between; align-items: center; gap: 44px; flex-wrap: wrap; margin-bottom: 72px; }
+.dz-close-head { font-size: clamp(2.8rem, 6.4vw, 5.4rem); }
+.dz-close-squiggle { color: var(--sk-orange); max-width: 360px; margin-top: 10px; }
+.dz-cta { font-size: 24px; text-decoration: none; padding: 26px 38px; }
+
+.dz-foot { gap: 16px; border-top-width: 3px; padding-top: 18px; font-size: 17px; }
+.dz-foot .sk-url { text-decoration: none; }
+.dz-foot a { color: inherit; }
+
+html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.32s ease-out, transform 0.32s ease-out; }
+html.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   3. PROPOSED KIT ADDITIONS (section 07)
+   Not yet in ~/561-design-kit/dossier.css. Promote before relying on
+   these in a build, or copy them locally.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* --- Ink context ---------------------------------------------------
+ * Custom properties inherit, so declaring the ink context once on a surface
+ * fixes every descendant. This replaces `.dz-band .dz-label {...}`-style
+ * descendant overrides, which broke the moment a light surface was nested
+ * inside a navy band: a white .dz-card in a .dz-band rendered cream labels
+ * on white. Any new light surface only has to reset these four values.
+ * ------------------------------------------------------------------ */
+.dz-page {
+  --dz-ink: var(--sk-navy);
+  --dz-ink-soft: rgba(26, 54, 72, 0.7);
+  --dz-ink-contrast: var(--sk-cream);
+  --dz-focus: var(--sk-cobalt);
+  --dz-inset: #fff;
+  --dz-panel-bg: #fff;
+  --dz-code-bg: #fff;
+}
+.dz-band, .bg-demo-navy {
+  --dz-ink: var(--sk-cream);
+  --dz-ink-soft: rgba(241, 241, 230, 0.72);
+  --dz-ink-contrast: var(--sk-navy);
+  --dz-focus: var(--sk-lime);
+  --dz-inset: var(--sk-navy);
+  --dz-panel-bg: rgba(241, 241, 230, 0.06);
+  --dz-code-bg: rgba(0, 0, 0, 0.28);
+}
+/* Light surfaces reset the context, even nested inside a navy band. */
+.dz-card, .dz-note, .bg-demo-cream, .bg-demo:not(.bg-demo-navy) {
+  --dz-ink: var(--sk-navy);
+  --dz-ink-soft: rgba(26, 54, 72, 0.7);
+  --dz-ink-contrast: var(--sk-cream);
+  --dz-focus: var(--sk-cobalt);
+  --dz-inset: #fff;
+  --dz-panel-bg: #fff;
+  --dz-code-bg: #fff;
+}
+
+/* --- Buttons: square, condensed caps, transform-only hover --- */
+.dz-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.03em; font-size: 19px; line-height: 1;
+  padding: 18px 32px; border: 0; border-radius: 0; cursor: pointer;
+  text-decoration: none; text-align: center;
+  transition: transform 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+.dz-btn:hover { transform: translateY(-2px); }
+.dz-btn:active { transform: translateY(0); }
+.dz-btn:focus-visible { outline: 3px solid var(--dz-focus); outline-offset: 3px; }
+/* Primary is orange in every context: it is the one action on the view. */
+.dz-btn-primary { background: var(--sk-orange); color: #fff; }
+.dz-btn-primary:hover { background: #d95c1f; }
+/* Secondary and ghost follow the ink context, so they flip automatically. */
+.dz-btn-secondary { background: var(--dz-ink); color: var(--dz-ink-contrast); }
+.dz-btn-secondary:hover { opacity: 0.86; }
+.dz-btn-ghost { background: transparent; color: var(--dz-ink); box-shadow: inset 0 0 0 2px var(--dz-ink); }
+.dz-btn-ghost:hover { background: var(--dz-ink); color: var(--dz-ink-contrast); }
+.dz-btn-sm { font-size: 15px; padding: 12px 20px; }
+.dz-btn-lg { font-size: 24px; padding: 24px 40px; }
+.dz-btn[disabled], .dz-btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+
+/* --- Form fields: square, 2px border, cobalt focus --- */
+.dz-field { display: block; margin-bottom: 26px; }
+.dz-label { display: block; color: var(--dz-ink); font-family: var(--dz-body); font-weight: 600; font-size: 15.5px; margin-bottom: 8px; }
+.dz-label .dz-req { color: var(--sk-orange); margin-left: 3px; }
+.dz-input, .dz-select, .dz-textarea {
+  display: block; width: 100%;
+  font-family: var(--dz-body); font-size: 17px; line-height: 1.5;
+  color: var(--sk-navy); background: #fff;
+  border: 2px solid var(--dz-ink); border-radius: 0;
+  padding: 13px 16px;
+  transition: border-color 150ms ease-out;
+}
+.dz-textarea { min-height: 130px; resize: vertical; }
+.dz-select { appearance: none; padding-right: 44px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--sk-navy) 50%), linear-gradient(135deg, var(--sk-navy) 50%, transparent 50%);
+  background-position: calc(100% - 22px) calc(50% + 2px), calc(100% - 15px) calc(50% + 2px);
+  background-size: 7px 7px, 7px 7px; background-repeat: no-repeat; }
+.dz-input::placeholder, .dz-textarea::placeholder { color: rgba(26, 54, 72, 0.45); }
+.dz-input:focus, .dz-select:focus, .dz-textarea:focus {
+  outline: 3px solid var(--dz-focus); outline-offset: 2px; border-color: var(--dz-focus);
+}
+.dz-hint { display: block; font-size: 14.5px; margin-top: 7px; color: var(--dz-ink-soft); }
+.dz-field-error .dz-input, .dz-field-error .dz-select, .dz-field-error .dz-textarea { border-color: var(--sk-orange); }
+.dz-error { display: block; font-size: 14.5px; font-weight: 600; margin-top: 7px; color: #b8431a; }
+/* Square checkbox and radio, both drawn as squares */
+.dz-check { display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; margin-bottom: 12px; color: var(--dz-ink); }
+.dz-check input { appearance: none; flex: none; width: 20px; height: 20px; margin: 2px 0 0; background: #fff; border: 2px solid var(--dz-ink); border-radius: 0; cursor: pointer; }
+.dz-check input:checked { background: var(--dz-focus); border-color: var(--dz-focus); box-shadow: inset 0 0 0 3px var(--dz-inset); }
+.dz-check input:focus-visible { outline: 3px solid var(--dz-focus); outline-offset: 2px; }
+
+/* --- Web surface card (the screen counterpart to .dz-card) --- */
+.dz-panel { background: var(--dz-panel-bg); color: var(--dz-ink); border: 2px solid var(--dz-ink); border-radius: 0; padding: 32px 34px; }
+.dz-panel-h { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 1.9rem; line-height: 0.95; }
+a.dz-panel, .dz-panel-link { display: block; text-decoration: none; color: var(--dz-ink); transition: transform 160ms ease-out, border-color 160ms ease-out; }
+a.dz-panel:hover, .dz-panel-link:hover { transform: translateY(-4px); border-color: var(--dz-focus); }
+
+/* --- Site nav bar (square, no radius, never moves) --- */
+.dz-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  background: var(--sk-navy); color: var(--sk-cream);
+  border-bottom: 1px solid var(--dz-rule-light);
+  padding: 0 20px; height: 52px;
+  font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+}
+.dz-nav-brand { font-size: 17px; letter-spacing: 0.05em; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dz-nav-brand em { font-style: italic; color: var(--sk-lime); font-weight: 700; }
+/* min-width:0 is load-bearing. Without it this flex item refuses to shrink
+ * below its content width, stretches the fixed nav past the viewport, and
+ * drags the whole document to 434px on a 375px screen. */
+.dz-nav-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.dz-nav-links::-webkit-scrollbar { display: none; }
+.dz-nav-links a {
+  color: var(--sk-cream); text-decoration: none; font-size: 14px; letter-spacing: 0.06em;
+  padding: 8px 11px; transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.dz-nav-links a:hover { background: var(--sk-cobalt); color: #fff; }
+@media (max-width: 700px) { .dz-nav-brand span { display: none; } }
+
+/* ══════════════════════════════════════════════════════════════════
+   4. bg-* : chrome for THIS document only. Not part of the kit.
+   ══════════════════════════════════════════════════════════════════ */
+/* No scroll-behavior: smooth. On a 19,000px document an animated anchor jump
+ * scrubs the reader through every section and reliably fails to arrive. The
+ * motion spec also forbids scroll-jacking: anchor jumps are instant. */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* The taped note corners overhang their panel by design (left/right: -26px),
+ * which is decoration, not content. Clip it at the root so it can never turn
+ * into horizontal page scroll. `clip` rather than `hidden`: it does not make
+ * the root a scroll container. */
+html { overflow-x: hidden; overflow-x: clip; }
+body { overflow-x: hidden; overflow-x: clip; }
+.dz-page .dz-cover { padding-top: 96px; }
+.dz-section { scroll-margin-top: 52px; }
+
+/* Specimen frame: wraps every live example so it reads as a demo, not content */
+.bg-demo { background: #fff; border: 1px solid var(--dz-rule); padding: 34px 36px; margin-top: 26px; }
+.bg-demo.bg-demo-cream { background-color: var(--sk-cream);
+  background-image: repeating-linear-gradient(0deg, rgba(26,54,72,.05) 0 1px, transparent 1px 46px), repeating-linear-gradient(90deg, rgba(26,54,72,.05) 0 1px, transparent 1px 46px); }
+.bg-demo.bg-demo-navy { background-color: var(--sk-navy); color: var(--sk-cream); border-color: rgba(241,241,230,.4);
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 46px), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 46px); }
+.dz-band .bg-demo { border-color: var(--dz-rule-light); }
+.bg-demo-row { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+.bg-demo-row.bg-demo-tall { align-items: center; min-height: 128px; }
+.bg-caption { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 13.5px; letter-spacing: 0.07em; opacity: 0.6; margin-top: 12px; }
+
+/* Code sample. Monospace is the one exempt face: it is not display or body copy. */
+.bg-code { display: block; font-family: var(--dz-mono); font-size: 13.5px; line-height: 1.65;
+  background: var(--dz-code-bg); color: var(--dz-ink); border: 2px solid var(--dz-ink); border-radius: 0;
+  padding: 20px 22px; margin-top: 22px; overflow-x: auto; white-space: pre; }
+.bg-code b { color: var(--dz-focus); font-weight: 700; }
+
+/* Two column prose */
+.bg-two { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: start; }
+@media (max-width: 860px) { .bg-two { grid-template-columns: 1fr; gap: 22px; } }
+
+/* Color swatch grid */
+.bg-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 30px; }
+.bg-color { background: #fff; border: 2px solid var(--sk-navy); }
+.dz-band .bg-color { background: rgba(241,241,230,.06); border-color: var(--sk-cream); }
+/* Hairline inset so cream and white swatches read as a filled area rather
+ * than an empty box on a white card. */
+.bg-swatch { height: 132px; display: flex; align-items: flex-end; box-shadow: inset 0 0 0 1px rgba(26, 54, 72, 0.14); }
+.bg-tints { display: flex; width: 100%; height: 30px; }
+.bg-tint { flex: 1; }
+.bg-color-info { padding: 18px 20px 20px; border-top: 2px solid var(--sk-navy); }
+.dz-band .bg-color-info { border-top-color: var(--sk-cream); }
+.bg-color-name { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 1.5rem; line-height: 1; }
+.bg-color-role { font-size: 14.5px; margin-top: 6px; opacity: 0.75; }
+.bg-color-vals { font-family: var(--dz-mono); font-size: 12.5px; line-height: 1.75; margin-top: 12px; border-top: 1px solid var(--dz-rule); padding-top: 10px; }
+.dz-band .bg-color-vals { border-top-color: var(--dz-rule-light); }
+.bg-color-vals span { display: block; }
+.bg-color-vals b { color: var(--sk-cobalt); font-size: 14px; }
+.dz-band .bg-color-vals b { color: var(--sk-lime); }
+.bg-gamut { display: inline-block; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  font-size: 11.5px; letter-spacing: 0.06em; background: var(--sk-orange); color: #fff; padding: 4px 8px; margin-top: 10px; }
+
+/* Type specimen rows */
+.bg-type-row { display: grid; grid-template-columns: 210px 1fr; gap: 34px; align-items: baseline;
+  border-top: 1px solid var(--dz-rule); padding: 26px 0; }
+.dz-band .bg-type-row { border-top-color: var(--dz-rule-light); }
+.bg-type-row:last-child { border-bottom: 1px solid var(--dz-rule); }
+.dz-band .bg-type-row:last-child { border-bottom-color: var(--dz-rule-light); }
+.bg-type-spec { font-family: var(--dz-mono); font-size: 12.5px; line-height: 1.7; opacity: 0.8; }
+.bg-type-spec b { display: block; font-family: var(--sk-disp); font-size: 15px; letter-spacing: 0.05em;
+  text-transform: uppercase; opacity: 1; margin-bottom: 4px; }
+@media (max-width: 760px) { .bg-type-row { grid-template-columns: 1fr; gap: 10px; } }
+
+/* Logo lockups */
+.bg-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+.bg-logo { border: 1px solid var(--dz-rule); padding: 40px 32px; display: flex; align-items: center; justify-content: center; min-height: 210px; }
+.dz-band .bg-logo { border-color: var(--dz-rule-light); }
+.bg-logo-light { background: var(--sk-cream); }
+.bg-logo-white { background: #fff; }
+.bg-logo-navy { background: var(--sk-navy); }
+.bg-logo img { max-width: 100%; max-height: 130px; height: auto; display: block; }
+.bg-logo-wrap .bg-caption { margin-top: 10px; }
+
+/* The NEVER list */
+.bg-never { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 44px; }
+.bg-never li { border-top: 1px solid var(--dz-rule-light); padding: 17px 0 17px 46px; position: relative; font-size: 16.5px; }
+.bg-never li::before { content: "\00D7"; position: absolute; left: 0; top: 11px;
+  font-family: var(--sk-disp); font-weight: 700; font-size: 30px; line-height: 1; color: var(--sk-orange); }
+.bg-never li b { font-weight: 700; }
+
+/* Do / Don't pair */
+.bg-dd { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
+@media (max-width: 760px) { .bg-dd { grid-template-columns: 1fr; } }
+.bg-dd-item { border: 1px solid var(--dz-rule); padding: 26px 28px; background: #fff; }
+.dz-band .bg-dd-item { background: rgba(241,241,230,.06); border-color: var(--dz-rule-light); }
+.bg-dd-flag { font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 14px;
+  letter-spacing: 0.07em; padding: 5px 10px; display: inline-block; margin-bottom: 16px; }
+.bg-dd-yes .bg-dd-flag { background: var(--sk-cobalt); color: #fff; }
+.bg-dd-no .bg-dd-flag { background: var(--sk-orange); color: #fff; }
+
+/* Contents index on the cover */
+.bg-toc { list-style: none; margin-top: 40px; column-count: 2; column-gap: 44px; }
+@media (max-width: 700px) { .bg-toc { column-count: 1; } }
+.bg-toc li { border-top: 1px solid var(--dz-rule); padding: 11px 0; break-inside: avoid; }
+.bg-toc a { display: flex; gap: 14px; align-items: baseline; text-decoration: none; color: var(--sk-navy);
+  font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: 0.03em; }
+.bg-toc a:hover { color: var(--sk-cobalt); }
+.bg-toc em { font-style: normal; opacity: 0.45; font-size: 15px; }
+
+/* Status flag for proposed additions */
+.bg-flag { display: inline-block; font-family: var(--sk-disp); font-weight: 700; text-transform: uppercase;
+  font-size: 13px; letter-spacing: 0.07em; background: var(--sk-lime); color: var(--sk-navy);
+  padding: 7px 13px; margin-bottom: 22px; }
+
+/* ── Overflow safety. Load-bearing, do not remove. ──────────────────
+ * Grid and flex items default to min-width:auto, which means their minimum
+ * size is their content's min-content width. A <pre class="bg-code"> (white-
+ * space: pre) or a long unbreakable token therefore forces its track wider
+ * than the viewport and drags the whole document into horizontal scroll. At
+ * 375px this page measured 434px wide before these rules.
+ * ------------------------------------------------------------------ */
+.bg-two > *, .dz-card-cols > *, .dz-cards > *, .dz-strip-foot > *, .dz-pattern > * { min-width: 0; }
+.bg-code { max-width: 100%; }
+.dz-page code, .dz-source-link, .bg-color-vals, .bg-type-spec { overflow-wrap: anywhere; }
+/* .dz-price-row b is nowrap so figures never break mid-number. That is right
+ * for "$4,500" and wrong for a long file path, which then overflows a 375px
+ * screen. Stack the row and let the value wrap once there is no room. */
+@media (max-width: 620px) {
+  .dz-price-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .dz-price-row b { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* ── Print (letter, exact color, sane breaks) ────────────────────────
+ * The reveal reset here is LOAD-BEARING. Hide-states live behind
+ * `html.js .reveal { opacity: 0 }` and the IntersectionObserver never fires
+ * during a print render, so without this every revealed section prints blank.
+ * Dropping this block produced a 25-page PDF with empty pages.
+ * ------------------------------------------------------------------ */
+@page { size: letter; margin: 12mm; }
+@media print {
+  .dz-page { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* The screen layout is a 1240px column with 44px gutters. On a letter page
+   * that is wider than the printable area, so it clipped off the right edge.
+   * Let the wrap take the page width and shrink the gutters. */
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  .dz-wrap { max-width: 100%; padding: 0 5mm; }
+  .dz-cover { padding-left: 5mm; padding-right: 5mm; overflow: hidden; }
+  /* These bleed off-canvas by design on screen. In print they would clip
+   * against the page edge and cut the wordmark, so pull them back inside. */
+  .dz-cover-ghost { right: 0; top: 0; }
+  .dz-card-ghost { right: 10px; font-size: 150px; }
+  html.js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .dz-section { padding: 40px 0; }
+  .dz-edge-label, .dz-nav { display: none; }
+  /* The cover must fit exactly one letter page. Untightened it spilled the
+   * contents index and footer onto a second, near-empty page. */
+  .dz-cover { min-height: 0; padding: 8px 0 16px; page-break-after: always; }
+  .dz-cover-ghost { font-size: 8.5rem; top: -2%; }
+  .dz-cover-main { padding: 24px 0 12px; }
+  .dz-cover-h1 { font-size: 5rem; }
+  .dz-cover-line { font-size: 1.6rem; margin-top: 8px; }
+  .dz-cover-squiggle { max-width: 300px; margin-top: 2px; }
+  .dz-cluster { position: static; width: 100%; margin-top: 20px; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+  .dz-cluster > * { margin: 0 !important; }
+  .dz-cluster .stk { font-size: 15px; padding: 10px 15px; border-width: 4px; }
+  .dz-cluster .dz-tape { font-size: 12px; padding: 7px 16px; }
+  .dz-prepared { margin-top: 22px; font-size: 15px; }
+  .bg-toc { margin-top: 20px; }
+  .bg-toc li { padding: 6px 0; }
+  .bg-toc a { font-size: 15px; }
+  .dz-cover .sk-foot { margin-top: 20px !important; font-size: 13px; }
+  .dz-cover-arrow, .dz-cover-arrow-2 { display: none; }
+  .dz-break-before { break-before: page; }
+  .dz-pattern, .dz-day-cell, .dz-note, .dz-card-head, .dz-dim-strip, .dz-price-row,
+  .bg-color, .bg-logo-wrap, .bg-type-row, .bg-dd-item, .bg-demo, .dz-panel { break-inside: avoid; }
+  .dz-page .stk, .dz-stamp, .dz-note, .dz-tape { box-shadow: none; }
+  .dz-card .dz-stamp { margin-top: 0; }
+  .dz-card-ghost, .dz-cover-ghost, .dz-sec-num, .dz-pattern-num { -webkit-text-stroke-width: 1px; }
+  .dz-page a { text-decoration: none; }
+  .dz-source-link { text-decoration: underline; }
+  .bg-demo, .bg-code, .bg-logo, .dz-panel, .dz-card { box-shadow: none; }
+  .dz-sec-row { margin-bottom: 28px; }
+}
+</style>
+</head>
+<body class="dz-page graph-paper">
+
+<nav class="dz-nav" aria-label="Section navigation">
+  <div class="dz-nav-brand">561 <em>/</em> <span>Brand System</span> V2</div>
+  <div class="dz-nav-links">
+    <a href="#foundations">01</a><a href="#color">02</a><a href="#type">03</a><a href="#logo">04</a>
+    <a href="#collage">05</a><a href="#patterns">06</a><a href="#webui">07</a><a href="#motion">08</a><a href="#never">09</a>
+  </div>
+</nav>
+
+<div class="dz-edge-label" aria-hidden="true">561 Media Brand System / v2 / Sticker Dossier</div>
+
+<!-- ══════════════════════ COVER ══════════════════════ -->
+<header class="dz-cover dz-wrap">
+  <div class="dz-cover-top">
+    <div class="dz-cover-brand">561 Media</div>
+    <div class="dz-cover-doc">House design system</div>
+  </div>
+
+  <div class="dz-cover-main">
+    <div class="dz-cover-ghost" aria-hidden="true">02</div>
+    <h1 class="sk-headline dz-cover-h1">Brand<br>System</h1>
+    <p class="sk-accent dz-cover-line">the sticker dossier standard</p>
+    <div class="dz-cover-squiggle">
+      <svg class="dz-squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 2, 52 11, 80 6 S 134 3, 162 8 S 204 4, 218 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div class="dz-cover-arrow" aria-hidden="true">
+      <svg class="dz-doodle" viewBox="0 0 170 110" fill="none"><path d="M8 12 C 52 52, 96 30, 138 84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M112 82 L 140 87 L 134 58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="dz-cover-arrow-2" aria-hidden="true">
+      <svg class="dz-doodle" viewBox="0 0 170 110" fill="none"><path d="M10 96 C 58 66, 92 88, 142 26" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M116 26 L 144 23 L 140 52" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="dz-cluster">
+      <span class="stk dz-square stk-navy tilt-l">Square only</span>
+      <span class="dz-tape tilt-r2">Approved 7/14/26</span>
+      <span class="stk dz-square stk-cobalt tilt-l2">Cobalt + lime</span>
+      <span class="dz-tape tilt-l">Typekit vmt1ngp</span>
+      <span class="stk dz-square stk-orange tilt-r">No em dashes</span>
+    </div>
+
+    <p class="dz-prepared">Standard for <span class="sk-accent">every 561 build, deck, and document</span></p>
+  </div>
+
+  <div>
+    <ul class="bg-toc">
+      <li><a href="#foundations"><em>01</em> Foundations</a></li>
+      <li><a href="#color"><em>02</em> Color</a></li>
+      <li><a href="#type"><em>03</em> Typography</a></li>
+      <li><a href="#logo"><em>04</em> Logo</a></li>
+      <li><a href="#collage"><em>05</em> Collage furniture</a></li>
+      <li><a href="#patterns"><em>06</em> Document patterns</a></li>
+      <li><a href="#webui"><em>07</em> Web interface</a></li>
+      <li><a href="#motion"><em>08</em> Motion</a></li>
+      <li><a href="#never"><em>09</em> Never</a></li>
+    </ul>
+    <div class="sk-foot dz-foot" style="margin-top:40px">
+      <span>Brand System v2</span>
+      <a class="sk-url" href="https://561media.com">561media.com</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════ 01 FOUNDATIONS (navy) ══════════════════════ -->
+<section class="dz-section dz-band graph-grid-light" id="foundations">
+  <div class="dz-wrap">
+    <div class="dz-sec-row dz-sec-row-light">
+      <div class="dz-sec-num" aria-hidden="true">01</div>
+      <h2 class="dz-sec-head">Foundations</h2>
+    </div>
+
+    <div class="bg-two reveal">
+      <div>
+        <p class="dz-body-lg">Every 561 page, deck, report, and proposal is built as a stack of full-bleed bands that strictly alternate cream and navy. Cream comes from the page itself. Navy bands are opt-in sections. The alternation is what gives scrolling its rhythm, and it is not optional.</p>
+        <p class="dz-lead"><strong>The scaffold:</strong> the body carries <code>dz-page graph-paper</code>, content sits inside a 1240px <code>dz-wrap</code>, and each band is a <code>dz-section</code>. Navy bands add <code>dz-band graph-grid-light</code> so the grid stays visible against dark ink.</p>
+        <p class="dz-lead"><strong>The hybrid rule:</strong> hero moments, covers, and closing CTAs go full collage. Dense material stays clean. Pricing tables, data, and terms get graph paper, condensed headers, and at most one sticker accent, because legibility beats energy the moment a client is reading numbers.</p>
+        <p class="dz-lead"><strong>Non-negotiable:</strong> never two same-color bands in a row, and no half-empty viewports. If a section has dead air, add a doodle, a stamp, or a pull-stat, or tighten the section. If it looks safe, it is wrong.</p>
+      </div>
+      <div>
+        <pre class="bg-code">&lt;link rel="stylesheet"
+  href="https://use.typekit.net/<b>vmt1ngp</b>.css"&gt;
+&lt;link rel="stylesheet" href="<b>sticker.css</b>"&gt;
+&lt;link rel="stylesheet" href="<b>dossier.css</b>"&gt;
+&lt;script&gt;
+  document.documentElement
+    .classList.add('js');
+&lt;/script&gt;
+
+&lt;body class="<b>dz-page graph-paper</b>"&gt;
+  &lt;section class="dz-section"&gt;
+    cream band
+  &lt;/section&gt;
+  &lt;section class="dz-section
+    <b>dz-band graph-grid-light</b>"&gt;
+    navy band
+  &lt;/section&gt;
+&lt;/body&gt;
+
+&lt;script src="dossier-reveal.js"&gt;&lt;/script&gt;</pre>
+        <p class="bg-caption">Load order is fixed. dossier.css must come after sticker.css.</p>
+      </div>
+    </div>
+
+    <div class="bg-demo bg-demo-cream reveal" style="margin-top:52px">
+      <div style="font-family:var(--sk-disp);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,4vw,3rem);line-height:.9;color:var(--sk-navy)">Cream graph paper</div>
+      <p class="dz-lead" style="color:var(--sk-navy);max-width:640px">Cream <code>#f1f1e6</code> with a 46px grid at 5% navy. This is the dominant surface. Navy is the accent band, not the default background.</p>
+    </div>
+    <p class="bg-caption">The document surface. Compare against the navy band you are reading on now.</p>
+
+    <blockquote class="dz-note reveal">
+      <span class="dz-note-tape dz-note-tape-l" aria-hidden="true"></span>
+      <span class="dz-note-tape dz-note-tape-r" aria-hidden="true"></span>
+      <span class="dz-note-lead sk-accent">what changed from v1</span>
+      <p>The March guide documented a dark-first system built on glass surfaces, four gradient tokens, a five-step radius scale, and light and dark theme modes. All of it is retired. Rounded corners are banned outright, gradients are gone, glass is gone, and cream is now the primary surface rather than an alternate mode. The old guide also named Barlow Condensed and Inter as the brand faces. Those are fallbacks. The real faces are Obviously Narrow and Acumin Pro, and Inter is explicitly not permitted as a face.</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ══════════════════════ 02 COLOR (cream) ══════════════════════ -->
+<section class="dz-section" id="color">
+  <div class="dz-wrap">
+    <div class="dz-sec-row">
+      <div class="dz-sec-num" aria-hidden="true">02</div>
+      <h2 class="dz-sec-head">Color</h2>
+    </div>
+
+    <p class="dz-body-lg reveal" style="max-width:900px">Eight colors. Cream and navy carry the page. Cobalt is the accent voice: italic type, chips, links, stamps. Orange is reserved for the URL and the single call to action, which is why it must not be spent on decoration. Lime appears sparingly and on navy only.</p>
+
+    <div class="bg-colors reveal" style="margin-top:48px">
+
+      <div class="bg-color">
+        <div class="bg-swatch" style="background:#1a3648">
+          <div class="bg-tints">
+            <div class="bg-tint" style="background:color-mix(in srgb,#1a3648 20%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#1a3648 40%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#1a3648 60%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#1a3648 80%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:#1a3648"></div>
+          </div>
+        </div>
+        <div class="bg-color-info">
+          <div class="bg-color-name">Navy</div>
+          <div class="bg-color-role">Ink, ghost numerals, alternating bands, logo</div>
+          <div class="bg-color-vals"><span><b>#1a3648</b></span><span>RGB 26 54 72</span><span>CMYK 95 71 49 44</span></div>
+        </div>
+      </div>
+
+      <div class="bg-color">
+        <div class="bg-swatch" style="background:#f1f1e6">
+          <div class="bg-tints">
+            <div class="bg-tint" style="background:color-mix(in srgb,#f1f1e6 20%,#fff)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#f1f1e6 40%,#fff)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#f1f1e6 60%,#fff)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#f1f1e6 80%,#fff)"></div>
+            <div class="bg-tint" style="background:#f1f1e6"></div>
+          </div>
+        </div>
+        <div class="bg-color-info">
+          <div class="bg-color-name">Cream</div>
+          <div class="bg-color-role">The dominant surface, graph paper, chip slabs</div>
+          <div class="bg-color-vals"><span><b>#f1f1e6</b></span><span>RGB 241 241 230</span><span>CMYK 4 2 10 0</span></div>
+        </div>
+      </div>
+
+      <div class="bg-color">
+        <div class="bg-swatch" style="background:#2540ff">
+          <div class="bg-tints">
+            <div class="bg-tint" style="background:color-mix(in srgb,#2540ff 20%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#2540ff 40%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#2540ff 60%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#2540ff 80%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:#2540ff"></div>
+          </div>
+        </div>
+        <div class="bg-color-info">
+          <div class="bg-color-name">Cobalt</div>
+          <div class="bg-color-role">Italic accents, chips, links, stamps, focus rings</div>
+          <div class="bg-color-vals"><span><b>#2540ff</b></span><span>RGB 37 64 255</span><span>CMYK not specified</span></div>
+          <span class="bg-gamut">Screen first, outside CMYK gamut</span>
+        </div>
+      </div>
+
+      <div class="bg-color">
+        <div class="bg-swatch" style="background:#EC6A2A">
+          <div class="bg-tints">
+            <div class="bg-tint" style="background:color-mix(in srgb,#EC6A2A 20%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#EC6A2A 40%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#EC6A2A 60%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#EC6A2A 80%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:#EC6A2A"></div>
+          </div>
+        </div>
+        <div class="bg-color-info">
+          <div class="bg-color-name">561 Orange</div>
+          <div class="bg-color-role">The URL, the one CTA sticker, the "media" wordmark</div>
+          <div class="bg-color-vals"><span><b>#EC6A2A</b></span><span>RGB 236 106 42</span><span>CMYK 0 77 100 0</span></div>
+        </div>
+      </div>
+
+      <div class="bg-color">
+        <div class="bg-swatch" style="background:#c2f53f">
+          <div class="bg-tints">
+            <div class="bg-tint" style="background:color-mix(in srgb,#c2f53f 20%,#1a3648)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#c2f53f 40%,#1a3648)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#c2f53f 60%,#1a3648)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#c2f53f 80%,#1a3648)"></div>
+            <div class="bg-tint" style="background:#c2f53f"></div>
+          </div>
+        </div>
+        <div class="bg-color-info">
+          <div class="bg-color-name">Lime</div>
+          <div class="bg-color-role">Top stat, stamp, filled squares. Navy bands only</div>
+          <div class="bg-color-vals"><span><b>#c2f53f</b></span><span>RGB 194 245 63</span><span>CMYK not specified</span></div>
+          <span class="bg-gamut">Screen first, outside CMYK gamut</span>
+        </div>
+      </div>
+
+      <div class="bg-color">
+        <div class="bg-swatch" style="background:#2d6b97">
+          <div class="bg-tints">
+            <div class="bg-tint" style="background:color-mix(in srgb,#2d6b97 20%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#2d6b97 40%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#2d6b97 60%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#2d6b97 80%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:#2d6b97"></div>
+          </div>
+        </div>
+        <div class="bg-color-info">
+          <div class="bg-color-name">Medium Blue</div>
+          <div class="bg-color-role">Social stickers, "PALM BEACH" in the logo. Not for documents</div>
+          <div class="bg-color-vals"><span><b>#2d6b97</b></span><span>RGB 45 107 151</span><span>CMYK 91 53 20 2</span></div>
+        </div>
+      </div>
+
+      <div class="bg-color">
+        <div class="bg-swatch" style="background:#ff8400">
+          <div class="bg-tints">
+            <div class="bg-tint" style="background:color-mix(in srgb,#ff8400 20%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#ff8400 40%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#ff8400 60%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#ff8400 80%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:#ff8400"></div>
+          </div>
+        </div>
+        <div class="bg-color-info">
+          <div class="bg-color-name">Amber</div>
+          <div class="bg-color-role">Social stickers only. Not for documents</div>
+          <div class="bg-color-vals"><span><b>#ff8400</b></span><span>RGB 255 132 0</span><span>CMYK 0 64 100 0</span></div>
+        </div>
+      </div>
+
+      <div class="bg-color">
+        <div class="bg-swatch" style="background:#54baf8">
+          <div class="bg-tints">
+            <div class="bg-tint" style="background:color-mix(in srgb,#54baf8 20%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#54baf8 40%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#54baf8 60%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:color-mix(in srgb,#54baf8 80%,#f1f1e6)"></div>
+            <div class="bg-tint" style="background:#54baf8"></div>
+          </div>
+        </div>
+        <div class="bg-color-info">
+          <div class="bg-color-name">Sky</div>
+          <div class="bg-color-role">Social stickers only. Not for documents</div>
+          <div class="bg-color-vals"><span><b>#54baf8</b></span><span>RGB 84 186 248</span><span>CMYK 64 8 0 0</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bg-two reveal" style="margin-top:60px">
+      <div>
+        <p class="dz-lead"><strong>Document discipline:</strong> a dossier, proposal, or report uses cream, navy, cobalt, orange, and lime only. Blue, amber, and sky belong to social pieces where more voices help. Bringing them into a client document flattens the hierarchy and the cobalt accent stops reading as the accent.</p>
+        <p class="dz-lead"><strong>Print reality:</strong> cobalt and lime sit outside the process CMYK gamut and will shift noticeably duller on press. Anything going to a printer needs either a Pantone match signed off first or a substitution to navy and orange. Do not send an unconverted cobalt to a printer and assume it lands.</p>
+      </div>
+      <div>
+        <pre class="bg-code">--sk-navy:   <b>#1a3648</b>
+--sk-cream:  <b>#f1f1e6</b>
+--sk-cobalt: <b>#2540ff</b>
+--sk-orange: <b>#ec6a2a</b>
+--sk-lime:   <b>#c2f53f</b>
+
+/* social only */
+--sk-blue:   #2d6b97
+--sk-amber:  #ff8400
+--sk-sky:    #54baf8</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 03 TYPOGRAPHY (navy) ══════════════════════ -->
+<section class="dz-section dz-band graph-grid-light" id="type">
+  <div class="dz-wrap">
+    <div class="dz-sec-row dz-sec-row-light">
+      <div class="dz-sec-num" aria-hidden="true">03</div>
+      <h2 class="dz-sec-head">Typography</h2>
+    </div>
+
+    <p class="dz-body-lg reveal" style="max-width:900px">Two faces, both from Adobe Typekit kit <code>vmt1ngp</code>. <strong>Obviously Narrow</strong> at 700 does all display work, always uppercase, always tight. Its 700 italic is the cobalt accent voice. <strong>Acumin Pro</strong> handles every word of running copy. There is no third face and no system-font fallback in production.</p>
+
+    <div class="bg-demo bg-demo-cream reveal" style="margin-top:44px">
+      <div class="sk-headline" style="font-size:clamp(3rem,8vw,6.5rem);color:var(--sk-navy)">Kill the<br>busywork</div>
+      <div class="sk-accent" style="font-size:clamp(1.6rem,3.4vw,2.6rem);margin-top:12px">reclaim your week</div>
+    </div>
+    <p class="bg-caption">Obviously Narrow 700 uppercase with the 700 italic cobalt accent beneath it. The signature pairing.</p>
+
+    <div class="reveal" style="margin-top:52px">
+      <div class="bg-type-row">
+        <div class="bg-type-spec"><b>Cover H1</b>clamp(4.6rem, 12vw, 11rem)<br>Obviously Narrow 700<br>line-height 0.9</div>
+        <div class="sk-headline" style="font-size:clamp(2.6rem,7vw,5rem)">Brand system</div>
+      </div>
+      <div class="bg-type-row">
+        <div class="bg-type-spec"><b>Section head</b>clamp(2.6rem, 5.4vw, 4.6rem)<br>Obviously Narrow 700<br>line-height 0.88</div>
+        <div class="dz-sec-head" style="font-size:clamp(2.2rem,4.4vw,3.4rem)">Document patterns</div>
+      </div>
+      <div class="bg-type-row">
+        <div class="bg-type-spec"><b>Verdict</b>clamp(2.1rem, 4.4vw, 3.6rem)<br>Obviously Narrow 700<br>line-height 1.12</div>
+        <div class="dz-verdict" style="font-size:clamp(1.5rem,3vw,2.3rem)">The system is <span class="dz-chip">the argument</span></div>
+      </div>
+      <div class="bg-type-row">
+        <div class="bg-type-spec"><b>Card title</b>clamp(2.4rem, 4vw, 3.4rem)<br>Obviously Narrow 700<br>line-height 0.9</div>
+        <div class="dz-card-title" style="font-size:clamp(1.8rem,3vw,2.4rem)">Editorial spread</div>
+      </div>
+      <div class="bg-type-row">
+        <div class="bg-type-spec"><b>Meta line</b>15px / 0.05em<br>Obviously Narrow 700<br>The one permitted caps line</div>
+        <div class="dz-meta dz-meta-light" style="margin-top:0"><span>Reference</span><span class="dz-meta-sep">/</span><span>Design kit</span><span class="dz-meta-sep">/</span><span>July 2026</span></div>
+      </div>
+      <div class="bg-type-row">
+        <div class="bg-type-spec"><b>Body large</b>18px / 1.6<br>Acumin Pro 400<br>Opening paragraphs</div>
+        <div class="dz-body-lg">The opening paragraph of a section or a card. Slightly larger than the workhorse so the eye has an obvious entry point without needing a label above it.</div>
+      </div>
+      <div class="bg-type-row">
+        <div class="bg-type-spec"><b>Lead</b>16.5px / 1.6<br>Acumin Pro 400<br>Carries bold inline lead-ins</div>
+        <div><p style="font-size:16.5px"><strong style="font-weight:700">The evidence:</strong> the workhorse paragraph. Hierarchy inside running copy comes from a bold inline lead-in like this one, never from a small uppercase label floated above the text.</p></div>
+      </div>
+      <div class="bg-type-row">
+        <div class="bg-type-spec"><b>Page default</b>17px / 1.6<br>Acumin Pro 400<br>.dz-page baseline</div>
+        <div>Everything not otherwise specified renders at the page default. Body copy never drops below 16.5px in a document.</div>
+      </div>
+    </div>
+
+    <div class="bg-dd reveal" style="margin-top:52px">
+      <div class="bg-dd-item bg-dd-yes">
+        <span class="bg-dd-flag">Do</span>
+        <p style="font-size:16.5px"><strong style="font-weight:700">Why now:</strong> the client is hiring for a role this system replaces, so the window is open and the budget already exists.</p>
+        <p class="bg-caption" style="margin-top:14px">Bold inline lead-in inside the paragraph.</p>
+      </div>
+      <div class="bg-dd-item bg-dd-no">
+        <span class="bg-dd-flag">Never</span>
+        <p style="font-family:var(--sk-disp);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.09em;opacity:.8">Why now</p>
+        <p style="font-size:16.5px;margin-top:8px">The client is hiring for a role this system replaces.</p>
+        <p class="bg-caption" style="margin-top:14px">Uppercase micro-label floated above copy. Reads as a form. Banned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 04 LOGO (cream) ══════════════════════ -->
+<section class="dz-section" id="logo">
+  <div class="dz-wrap">
+    <div class="dz-sec-row">
+      <div class="dz-sec-num" aria-hidden="true">04</div>
+      <h2 class="dz-sec-head">Logo</h2>
+    </div>
+
+    <p class="dz-body-lg reveal" style="max-width:900px">Two lockups, horizontal and stacked, each with reversed variants. Pick by the space available, then by the background. The wordmark sets "561" in navy and "media" in orange, with "PALM BEACH" in medium blue.</p>
+
+    <div class="bg-logos reveal" style="margin-top:44px">
+      <div class="bg-logo-wrap">
+        <div class="bg-logo bg-logo-light"><img src="/images/logos/logo-horizontal.png" alt="561 Media horizontal logo, full color"></div>
+        <p class="bg-caption">Horizontal, full color. Cream or white backgrounds.</p>
+      </div>
+      <div class="bg-logo-wrap">
+        <div class="bg-logo bg-logo-navy"><img src="/images/logos/logo-horizontal-white.png" alt="561 Media horizontal logo, all white"></div>
+        <p class="bg-caption">Horizontal, reversed. Navy bands and photography.</p>
+      </div>
+      <div class="bg-logo-wrap">
+        <div class="bg-logo bg-logo-light"><img src="/images/logos/logo-stacked.png" alt="561 Media stacked logo, full color"></div>
+        <p class="bg-caption">Stacked, full color. Square and narrow spaces.</p>
+      </div>
+      <div class="bg-logo-wrap">
+        <div class="bg-logo bg-logo-navy"><img src="/images/logos/logo-stacked-white-color.png" alt="561 Media stacked logo, white with color accent"></div>
+        <p class="bg-caption">Stacked, reversed with the orange retained.</p>
+      </div>
+      <div class="bg-logo-wrap">
+        <div class="bg-logo bg-logo-navy"><img src="/images/logos/logo-stacked-allwhite.png" alt="561 Media stacked logo, all white"></div>
+        <p class="bg-caption">Stacked, single color white. Use when color would clash.</p>
+      </div>
+      <div class="bg-logo-wrap">
+        <div class="bg-logo bg-logo-white" style="flex-direction:column;gap:14px">
+          <div style="width:100%;max-width:220px;position:relative;padding:26px;outline:2px dashed rgba(26,54,72,.4)">
+            <img src="/images/logos/logo-horizontal.png" alt="561 Media logo showing minimum clear space" style="max-height:60px">
+          </div>
+        </div>
+        <p class="bg-caption">Clear space. Nothing enters the dashed field.</p>
+      </div>
+    </div>
+
+    <div class="bg-two reveal" style="margin-top:56px">
+      <div>
+        <p class="dz-lead"><strong>Clear space:</strong> keep a margin equal to the cap height of "561" on all four sides. Nothing crosses it, including graph-paper-breaking stickers, tape labels, and image edges.</p>
+        <p class="dz-lead"><strong>Minimum size:</strong> 140px wide for the horizontal lockup, 90px wide for the stacked. Below that the "PALM BEACH" line stops resolving and you should switch lockups or drop the descriptor.</p>
+        <p class="dz-lead"><strong>Never:</strong> recolor the wordmark outside the approved variants, add effects of any kind, stretch or condense it, place the full-color version on navy, rebuild it from a font, or tilt it. Stickers tilt. The logo does not.</p>
+      </div>
+      <div>
+        <blockquote class="dz-note" style="margin-top:0">
+          <span class="dz-note-tape dz-note-tape-l" aria-hidden="true"></span>
+          <span class="dz-note-tape dz-note-tape-r" aria-hidden="true"></span>
+          <span class="dz-note-lead sk-accent">where the masters live</span>
+          <p>The lockups on this page are the web PNGs. The Illustrator vector masters are on the Z Drive under <code>561Media / 2023 / Branding</code>, in <code>Main Horizontal Logo</code> and <code>Main Stacked Logo</code>. Use those for print, signage, and anything large format, and never scale up a PNG instead. <strong>Open item:</strong> the clear-space and minimum-size figures above were written down for the first time in this revision and still need sign-off.</p>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 05 COLLAGE (navy) ══════════════════════ -->
+<section class="dz-section dz-band graph-grid-light" id="collage">
+  <div class="dz-wrap">
+    <div class="dz-sec-row dz-sec-row-light">
+      <div class="dz-sec-num" aria-hidden="true">05</div>
+      <h2 class="dz-sec-head">Collage furniture</h2>
+    </div>
+
+    <p class="dz-body-lg reveal" style="max-width:900px">The pieces that make a 561 page look hand-assembled rather than templated. Every one of them is square. There is exactly one sticker shape, and the dossier layer force-flattens any radius it finds, so legacy markup cannot smuggle a rounded corner back in.</p>
+
+    <h3 class="dz-card-title reveal" style="font-size:2rem;margin-top:56px">Die-cut stickers</h3>
+    <div class="bg-demo bg-demo-cream reveal">
+      <div class="bg-demo-row bg-demo-tall">
+        <span class="stk dz-square stk-navy tilt-l" style="font-size:22px">Navy</span>
+        <span class="stk dz-square stk-cobalt tilt-r" style="font-size:22px">Cobalt</span>
+        <span class="stk dz-square stk-orange tilt-l2" style="font-size:22px">Orange</span>
+        <span class="stk dz-square stk-lime tilt-r2" style="font-size:22px">Lime</span>
+        <span class="stk dz-square stk-cream tilt-l" style="font-size:22px">Cream</span>
+        <span class="stk dz-square stk-white tilt-r" style="font-size:22px">White</span>
+      </div>
+    </div>
+    <pre class="bg-code">&lt;span class="stk <b>dz-square</b> stk-cobalt <b>tilt-r</b>"&gt;Cobalt&lt;/span&gt;</pre>
+    <p class="bg-caption">5px white border, square, soft drop shadow, hand-placed tilt. Tilts under a dossier page resolve to a subtler -6, 5, -3.5, and 7 degrees.</p>
+
+    <div class="bg-two reveal" style="margin-top:56px">
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Tape labels</h3>
+        <div class="bg-demo bg-demo-cream">
+          <div class="bg-demo-row bg-demo-tall">
+            <span class="dz-tape tilt-l" style="font-size:17px">Approved 7/14/26</span>
+            <span class="dz-tape tilt-r2" style="font-size:17px">Draft</span>
+          </div>
+        </div>
+        <p class="bg-caption">Translucent white, torn clip-path edge. For dates, status, and asides.</p>
+      </div>
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Stamps</h3>
+        <div class="bg-demo bg-demo-cream">
+          <div class="bg-demo-row bg-demo-tall" style="gap:34px">
+            <div class="dz-stamp tilt-r"><b>92</b><span>/100 fit</span></div>
+            <div class="dz-stamp dz-stamp-lime tilt-l"><b>4x</b><span>return</span></div>
+          </div>
+        </div>
+        <p class="bg-caption">A score is a stamped sticker, never a numeral in a box.</p>
+      </div>
+    </div>
+
+    <div class="bg-two reveal" style="margin-top:56px">
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Ghost numerals</h3>
+        <div class="bg-demo bg-demo-cream" style="overflow:hidden">
+          <div style="display:flex;align-items:flex-end;gap:22px">
+            <div class="dz-sec-num" style="font-size:6rem">04</div>
+            <div class="dz-sec-head" style="font-size:2.4rem;color:var(--sk-navy)">Logo</div>
+          </div>
+        </div>
+        <p class="bg-caption">Transparent fill with a 2.5px navy text-stroke. Section numbers, card ranks, cover numerals.</p>
+      </div>
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Doodles</h3>
+        <div class="bg-demo bg-demo-cream">
+          <div class="bg-demo-row bg-demo-tall" style="gap:30px">
+            <span style="color:#2540ff;display:inline-block">
+              <svg class="dz-doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M8 12 C 52 52, 96 30, 138 84" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M112 82 L 140 87 L 134 58" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span style="color:#ec6a2a;display:inline-block">
+              <svg class="dz-doodle" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M10 96 C 58 66, 92 88, 142 26" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M116 26 L 144 23 L 140 52" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span style="color:#ec6a2a;display:inline-block;width:180px">
+              <svg class="dz-squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 2, 52 11, 80 6 S 134 3, 162 8 S 204 4, 218 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+        </div>
+        <p class="bg-caption">Strokes follow currentColor. Cobalt arrows, orange squiggle under a headline. Pair sparingly with stickers.</p>
+      </div>
+    </div>
+
+    <h3 class="dz-card-title reveal" style="font-size:2rem;margin-top:56px">Dimension squares</h3>
+    <div class="bg-demo bg-demo-navy reveal">
+      <div class="dz-dim-strip dz-dim-light" style="margin-top:0">
+        <span class="dz-dim"><b>Pain</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i></span></span>
+        <span class="dz-dim"><b>Budget</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+        <span class="dz-dim"><b>Timing</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i></span></span>
+        <span class="dz-dim"><b>Access</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+      </div>
+    </div>
+    <p class="bg-caption">Filled squares are cobalt on cream, lime on navy. Never a progress bar, never a donut chart.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════ 06 PATTERNS (cream) ══════════════════════ -->
+<section class="dz-section" id="patterns">
+  <div class="dz-wrap">
+    <div class="dz-sec-row">
+      <div class="dz-sec-num" aria-hidden="true">06</div>
+      <h2 class="dz-sec-head">Document patterns</h2>
+    </div>
+
+    <p class="dz-body-lg reveal" style="max-width:900px">Assembled blocks, not raw parts. A proposal, report, or audit is built by choosing from these. New proposals start from <code>proposal-starter.html</code> rather than from a blank file.</p>
+
+    <h3 class="dz-card-title reveal" style="font-size:2rem;margin-top:56px">The verdict</h3>
+    <div class="bg-demo bg-demo-navy reveal">
+      <div class="dz-verdict" style="font-size:clamp(1.6rem,3.4vw,2.6rem)">You are not short on leads. You are short on <span class="dz-chip">a system that answers them</span></div>
+      <div class="dz-stat-row" style="margin-top:40px">
+        <span class="dz-stat-arrow" aria-hidden="true">
+          <svg width="52" height="34" viewBox="0 0 170 110" fill="none"><path d="M10 96 C 58 66, 92 88, 142 26" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M116 26 L 144 23 L 140 52" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="dz-stat-stickers">
+          <span class="stk dz-square stk-cream dz-stat-stk"><b>63%</b>never answered</span>
+          <span class="stk dz-square stk-lime dz-stat-stk"><b>11h</b>weekly recovered</span>
+          <span class="stk dz-square stk-cobalt dz-stat-stk"><b class="dz-stat-sm">Same week</b>to live</span>
+        </div>
+      </div>
+    </div>
+    <p class="bg-caption">One display-scale sentence with the key phrase in a cobalt-italic-on-cream chip, then stat stickers. The chip wraps cleanly across lines.</p>
+
+    <h3 class="dz-card-title reveal" style="font-size:2rem;margin-top:64px">Editorial spread card</h3>
+    <div class="dz-cards reveal" style="margin-top:26px">
+      <article class="dz-card">
+        <div class="dz-card-ghost" aria-hidden="true">01</div>
+        <span class="dz-tape dz-card-note tilt-l2">Max one per card</span>
+        <div class="dz-card-head">
+          <div class="dz-card-head-copy">
+            <h3 class="dz-card-title">Intake is the leak</h3>
+            <p class="dz-meta"><span>Finding</span><span class="dz-meta-sep">/</span><span>Call recordings</span><span class="dz-meta-sep">/</span><span>July 2026</span></p>
+          </div>
+          <div class="dz-stamp tilt-r"><b>92</b><span>/100 fit</span></div>
+        </div>
+        <div class="dz-dim-strip">
+          <span class="dz-dim"><b>Pain</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i></span></span>
+          <span class="dz-dim"><b>Effort</b><span class="dz-sqs"><i class="dz-sq on"></i><i class="dz-sq on"></i><i class="dz-sq"></i><i class="dz-sq"></i><i class="dz-sq"></i></span></span>
+        </div>
+        <div class="dz-card-cols">
+          <div class="dz-card-main">
+            <p class="dz-body-lg">The opening paragraph carries the finding in plain language, with no label above it. It runs at 18px so the eye lands here first.</p>
+            <p class="dz-lead"><strong>The evidence:</strong> hierarchy comes from bold inline lead-ins like this one. Every claim carries its source beside it as a <a class="dz-source-link" href="#patterns">clickable link</a> so nothing is asserted without a trail.</p>
+          </div>
+          <aside class="dz-card-rail">
+            <p class="dz-lead"><strong>The rail:</strong> a four-column sidebar for the secondary read. Channel, owner, next step.</p>
+            <p class="dz-lead"><strong>Owner:</strong> account lead.</p>
+          </aside>
+        </div>
+      </article>
+    </div>
+    <p class="bg-caption">Ghost rank numeral behind, display-scale title, tilted stamp, dimension strip, then an 8/4 column split. Not stacked text.</p>
+
+    <div class="bg-two reveal" style="margin-top:64px">
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Taped note</h3>
+        <blockquote class="dz-note">
+          <span class="dz-note-tape dz-note-tape-l" aria-hidden="true"></span>
+          <span class="dz-note-tape dz-note-tape-r" aria-hidden="true"></span>
+          <span class="dz-note-lead sk-accent">the suggested opener</span>
+          <p class="dz-note-quoted">Use the note for a script, a quote, or an aside the reader is meant to lift and reuse. Slight tilt, visible tape corners.</p>
+        </blockquote>
+      </div>
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Pricing rows</h3>
+        <div class="bg-demo" style="margin-top:26px">
+          <ul class="dz-rule-list">
+            <li class="dz-price-row"><span>Build and launch, one time</span><b>$4,500</b></li>
+            <li class="dz-price-row"><span>Management, monthly</span><b>$2,500</b></li>
+            <li class="dz-price-row dz-price-total"><span>First month total</span><b>$7,000</b></li>
+          </ul>
+        </div>
+        <p class="bg-caption">Dense material stays clean. Thin rules, condensed figures, cobalt total, zero stickers.</p>
+      </div>
+    </div>
+
+    <h3 class="dz-card-title reveal" style="font-size:2rem;margin-top:64px">Timeline strip</h3>
+    <div class="bg-demo reveal">
+      <div class="dz-day-strip dz-day-strip-5">
+        <div class="dz-day-cell"><span class="dz-day-label">Week 1</span><p>Access, audit, and the baseline snapshot. Nothing ships yet.</p></div>
+        <div class="dz-day-cell"><span class="dz-day-label">Week 2</span><p>Build the intake path and wire the CRM.</p></div>
+        <div class="dz-day-cell"><span class="dz-day-label">Week 3</span><p>Copy, design pass, and internal QA against the brief.</p></div>
+        <div class="dz-day-cell"><span class="dz-day-label">Week 4</span><p>Launch, then watch the first real traffic.</p></div>
+        <div class="dz-day-cell"><span class="dz-day-label">Week 5</span><p>Read the numbers, cut what underperforms.</p></div>
+      </div>
+    </div>
+    <p class="bg-caption">Thick top rule per cell, hairline dividers. Available in five, six, and seven column widths.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════ 07 WEB UI (navy) ══════════════════════ -->
+<section class="dz-section dz-band graph-grid-light" id="webui">
+  <div class="dz-wrap">
+    <div class="dz-sec-row dz-sec-row-light">
+      <div class="dz-sec-num" aria-hidden="true">07</div>
+      <h2 class="dz-sec-head">Web interface</h2>
+    </div>
+
+    <span class="bg-flag">New in v2, not yet in dossier.css</span>
+
+    <p class="dz-body-lg reveal" style="max-width:900px">The dossier layer is a document system. It defines no buttons, fields, or nav, which left every web build to invent its own or fall back on framework defaults. This section closes that gap by deriving interactive components from the same rules: square corners, condensed caps, cobalt focus, transform-only hover.</p>
+    <p class="dz-lead reveal" style="max-width:900px"><strong>Status:</strong> the CSS for these classes lives in this page only. Promote it into <code>~/561-design-kit/dossier.css</code> before depending on it in a client build, or the class names will resolve to nothing.</p>
+
+    <h3 class="dz-card-title reveal" style="font-size:2rem;margin-top:56px">Buttons</h3>
+    <div class="bg-demo bg-demo-cream reveal">
+      <div class="bg-demo-row">
+        <button class="dz-btn dz-btn-primary" type="button">Get the audit</button>
+        <button class="dz-btn dz-btn-secondary" type="button">See pricing</button>
+        <button class="dz-btn dz-btn-ghost" type="button">Learn more</button>
+        <button class="dz-btn dz-btn-primary dz-btn-sm" type="button">Small</button>
+        <button class="dz-btn dz-btn-primary" type="button" disabled>Disabled</button>
+      </div>
+    </div>
+    <p class="bg-caption">On cream. Orange is the primary and appears once per view.</p>
+
+    <div class="bg-demo reveal" style="background:transparent;border-color:var(--dz-rule-light)">
+      <div class="bg-demo-row">
+        <button class="dz-btn dz-btn-primary" type="button">Get the audit</button>
+        <button class="dz-btn dz-btn-secondary" type="button">See pricing</button>
+        <button class="dz-btn dz-btn-ghost" type="button">Learn more</button>
+      </div>
+    </div>
+    <p class="bg-caption">On navy. Secondary flips to cream, ghost flips to a cream inset border.</p>
+
+    <div class="bg-two reveal" style="margin-top:40px">
+      <div>
+        <p class="dz-lead"><strong>Hover:</strong> <code>translateY(-2px)</code> over 150ms ease-out plus a background shift. Transform and color only, per the house motion spec. Never animate the shadow, the padding, or the width.</p>
+        <p class="dz-lead"><strong>Focus:</strong> a 3px cobalt outline at 3px offset, switching to lime on navy bands. The old orange focus glow is retired, because orange now means "this is the action" and cannot also mean "this has keyboard focus".</p>
+        <p class="dz-lead"><strong>One primary per view.</strong> If a screen appears to need two orange buttons, the screen has two competing goals and the layout is the problem.</p>
+      </div>
+      <div>
+        <pre class="bg-code">&lt;button class="dz-btn <b>dz-btn-primary</b>"&gt;
+  Get the audit
+&lt;/button&gt;
+
+&lt;a class="dz-btn <b>dz-btn-ghost</b>" href="#"&gt;
+  Learn more
+&lt;/a&gt;
+
+/* sizes */
+.dz-btn-sm   15px / 12px 20px
+.dz-btn      19px / 18px 32px
+.dz-btn-lg   24px / 24px 40px</pre>
+      </div>
+    </div>
+
+    <h3 class="dz-card-title reveal" style="font-size:2rem;margin-top:64px">Form fields</h3>
+    <div class="bg-two reveal">
+      <div class="bg-demo bg-demo-cream">
+        <div class="dz-field">
+          <label class="dz-label" for="d-name">Full name<span class="dz-req">*</span></label>
+          <input class="dz-input" id="d-name" type="text" placeholder="Jane Rivera">
+        </div>
+        <div class="dz-field">
+          <label class="dz-label" for="d-svc">What do you need</label>
+          <select class="dz-select" id="d-svc">
+            <option>Website build</option>
+            <option>Paid media</option>
+            <option>AI readiness audit</option>
+          </select>
+          <span class="dz-hint">Pick the closest fit. We will sort the rest on the call.</span>
+        </div>
+        <div class="dz-field dz-field-error">
+          <label class="dz-label" for="d-email">Work email<span class="dz-req">*</span></label>
+          <input class="dz-input" id="d-email" type="email" value="jane@" aria-describedby="d-email-err">
+          <span class="dz-error" id="d-email-err">Enter a full email address.</span>
+        </div>
+        <div class="dz-field">
+          <label class="dz-label" for="d-msg">Anything else</label>
+          <textarea class="dz-textarea" id="d-msg" placeholder="Context, timeline, budget range"></textarea>
+        </div>
+        <label class="dz-check"><input type="checkbox" checked> Send me the monthly signal report</label>
+        <label class="dz-check"><input type="checkbox"> Text me instead of calling</label>
+        <button class="dz-btn dz-btn-primary" type="button" style="margin-top:14px">Send it</button>
+      </div>
+      <div>
+        <p class="dz-lead"><strong>Field labels are the one exception</strong> to the micro-label ban. A visible label above its input is an accessibility requirement, not a decorative eyebrow. Set it in Acumin Pro 600 at 15.5px, sentence case, never uppercase condensed.</p>
+        <p class="dz-lead"><strong>Borders:</strong> 2px navy, square, white fill. Focus moves the border to cobalt and adds the matching outline, so focus is visible even where outlines are suppressed.</p>
+        <p class="dz-lead"><strong>Checkboxes and radios are both squares.</strong> A round radio would be the only circle in the entire system, so it is drawn square and checked state fills with cobalt inside a white inset.</p>
+        <p class="dz-lead"><strong>Open question on errors:</strong> the palette has no dedicated error color, so error text currently uses a darkened orange for contrast while the field border uses brand orange. That overloads orange, which elsewhere means the primary action. Either add a true error red to the palette or accept the overload. This needs a decision.</p>
+      </div>
+    </div>
+
+    <h3 class="dz-card-title reveal" style="font-size:2rem;margin-top:64px">Surface panels and nav</h3>
+    <div class="bg-demo bg-demo-cream reveal">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+        <a class="dz-panel dz-panel-link" href="#webui">
+          <div class="dz-panel-h">Paid media</div>
+          <p class="dz-lead">Hover lifts 4px and moves the border to cobalt. No shadow animation.</p>
+        </a>
+        <a class="dz-panel dz-panel-link" href="#webui">
+          <div class="dz-panel-h">Web builds</div>
+          <p class="dz-lead">The screen counterpart to the editorial card. Same 2px navy border, no ghost numeral.</p>
+        </a>
+      </div>
+    </div>
+    <p class="bg-caption">Use <code>.dz-panel</code> for interactive web surfaces and <code>.dz-card</code> for document spreads. The bar at the top of this page is <code>.dz-nav</code>.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════ 08 MOTION (cream) ══════════════════════ -->
+<section class="dz-section" id="motion">
+  <div class="dz-wrap">
+    <div class="dz-sec-row">
+      <div class="dz-sec-num" aria-hidden="true">08</div>
+      <h2 class="dz-sec-head">Motion</h2>
+    </div>
+
+    <p class="dz-body-lg reveal" style="max-width:900px">Motion is a system, not a per-project improvisation. The tier is set in the design brief and never mixed within one site. The full spec lives in <code>~/561-design-kit/motion.md</code>. What follows is the part that binds every build.</p>
+
+    <div class="bg-demo reveal" style="padding:0;border:0;background:transparent">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:26px">
+        <div class="dz-panel">
+          <div class="dz-panel-h">Tier A / Editorial</div>
+          <p class="dz-lead">For work where the site is the credibility argument. Scroll-scrubbed sequences, clip-path reveals, line-staggered text, one pinned panel maximum.</p>
+          <p class="dz-meta"><span>Elysee</span><span class="dz-meta-sep">/</span><span>Above</span><span class="dz-meta-sep">/</span><span>K-Rain</span></p>
+        </div>
+        <div class="dz-panel">
+          <div class="dz-panel-h">Tier B / Elevated</div>
+          <p class="dz-lead">The default for most client work. Staggered scroll reveals, parallax-lite on media at 8% travel maximum, real hover craft, one signature moment.</p>
+          <p class="dz-meta"><span>Most builds</span></p>
+        </div>
+        <div class="dz-panel">
+          <div class="dz-panel-h">Tier C / Clean</div>
+          <p class="dz-lead">Conversion-first local service. Entrance fade-up on the first viewport only. Everything below the fold renders static. Nothing else.</p>
+          <p class="dz-meta"><span>Caldwell</span><span class="dz-meta-sep">/</span><span>Home Choice</span><span class="dz-meta-sep">/</span><span>DJ's</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-two reveal" style="margin-top:56px">
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Timing</h3>
+        <ul class="dz-rule-list" style="margin-top:22px">
+          <li class="dz-price-row"><span>Hover, focus, press</span><b>120-180ms</b></li>
+          <li class="dz-price-row"><span>UI state, menu, accordion</span><b>200-300ms</b></li>
+          <li class="dz-price-row"><span>Section reveal on scroll</span><b>400-600ms</b></li>
+          <li class="dz-price-row"><span>Page transition</span><b>300-500ms</b></li>
+          <li class="dz-price-row"><span>Exit, dismiss</span><b>150-200ms</b></li>
+        </ul>
+        <p class="dz-lead">Entrances ease out. Exits ease in, and are always faster than entrances. Section reveals use <code>cubic-bezier(0.16, 1, 0.3, 1)</code>. Stagger siblings 40 to 60ms and never chain more than six.</p>
+      </div>
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">The reveal hook</h3>
+        <pre class="bg-code">&lt;!-- in head, before paint --&gt;
+&lt;script&gt;document.documentElement
+  .classList.add('<b>js</b>');&lt;/script&gt;
+
+&lt;section class="dz-section <b>reveal</b>"&gt;
+
+&lt;!-- before /body --&gt;
+&lt;script src="<b>dossier-reveal.js</b>"&gt;&lt;/script&gt;</pre>
+        <p class="dz-lead"><strong>Why the gate matters:</strong> hide-states live behind <code>html.js</code> so a page with JavaScript off, or a crawler, sees full content instead of a blank column.</p>
+        <p class="dz-lead"><strong>Do not remove the safety sweep</strong> in <code>dossier-reveal.js</code>. An IntersectionObserver on its own strands hidden sections on deep links, scrollbar jumps, and the End key. That was a real bug, found and fixed on 7/14. A report must never show a blank section.</p>
+      </div>
+    </div>
+
+    <div class="bg-two reveal" style="margin-top:56px">
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Never moves</h3>
+        <p class="dz-lead">Primary nav. The primary call to action. The phone number on any local service site. Anything above the fold on a Tier C build after its initial entrance.</p>
+        <p class="dz-lead"><strong>Animate transform and opacity only.</strong> Never width, height, top, left, margin, padding, or box-shadow on scroll or hover. <code>clip-path</code> is allowed for Tier A and B reveals, but test it on Safari.</p>
+      </div>
+      <div>
+        <h3 class="dz-card-title" style="font-size:2rem">Reduced motion</h3>
+        <p class="dz-lead">Honored at build time, not retrofitted. Reveal animations must resolve to fully visible, never stranded at opacity 0. The kit handles this, and anything you add on top has to match.</p>
+        <pre class="bg-code">@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: <b>1</b>;
+    transform: none;
+    transition: none;
+  }
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 09 NEVER (navy) ══════════════════════ -->
+<section class="dz-section dz-band graph-grid-light" id="never">
+  <div class="dz-wrap">
+    <div class="dz-sec-row dz-sec-row-light">
+      <div class="dz-sec-num" aria-hidden="true">09</div>
+      <h2 class="dz-sec-head">Never</h2>
+    </div>
+
+    <p class="dz-body-lg reveal" style="max-width:900px">These are as binding as the CSS. Most of them exist because a build shipped the wrong way once. If a review finds one of these, the work goes back regardless of how good the rest of it looks.</p>
+
+    <ul class="bg-never reveal" style="margin-top:44px">
+      <li><b>No rounded corners.</b> Square die-cut only. <code>.pill</code>, <code>.tag</code>, and <code>.oval</code> are deprecated and the dossier layer flattens them.</li>
+      <li><b>No uppercase micro-labels</b> floated above content. Bold inline lead-ins instead. The only permitted caps line is <code>.dz-meta</code>, and it sits below its title.</li>
+      <li><b>No eyebrows or kickers</b> above headlines.</li>
+      <li><b>No em dashes</b> anywhere in copy.</li>
+      <li><b>No Inter, Roboto, or system-font stacks</b> as a face. Obviously Narrow and Acumin Pro via Typekit <code>vmt1ngp</code> only. Monospace is exempt for code.</li>
+      <li><b>No gradients.</b> The v1 gradient tokens are retired, including the orange CTA gradient and the radial hero wash.</li>
+      <li><b>No glass or backdrop blur.</b> The entire v1 glass layer is gone.</li>
+      <li><b>No emoji</b> in any client-facing asset.</li>
+      <li><b>No stock photography.</b></li>
+      <li><b>No purple gradients, no shadcn-look cards,</b> no default-styled tables.</li>
+      <li><b>No sticker spam</b> on dense material. Cards, tables, and pricing get at most one accent.</li>
+      <li><b>No half-empty viewports.</b> If a section has dead air, add a doodle, a stamp, or a pull-stat, or tighten it.</li>
+      <li><b>No blog images.</b> Editorial posts run without illustration.</li>
+      <li><b>No tilted logo.</b> Stickers tilt. The logo never does.</li>
+      <li><b>No orange focus glow.</b> Focus is cobalt on cream, lime on navy.</li>
+      <li><b>No section that reads like a plain document.</b> If it looks safe, it is wrong.</li>
+    </ul>
+
+    <blockquote class="dz-note reveal">
+      <span class="dz-note-tape dz-note-tape-l" aria-hidden="true"></span>
+      <span class="dz-note-tape dz-note-tape-r" aria-hidden="true"></span>
+      <span class="dz-note-lead sk-accent">before you start any build</span>
+      <p>Write the design brief first. Blind judging showed brief structure, not model choice, drives design quality, with a 78 point win-rate swing between the best and worst briefs. Run the <code>design-brief</code> skill, lock the direction, then build. New proposals start from <code>proposal-starter.html</code>, never from a blank file.</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ══════════════════════ CLOSE (cream) ══════════════════════ -->
+<footer class="dz-section">
+  <div class="dz-wrap">
+    <div class="dz-close-cta">
+      <div>
+        <div class="sk-headline dz-close-head">Build it<br>this well</div>
+        <div class="dz-close-squiggle">
+          <svg class="dz-squiggle" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 26 2, 52 11, 80 6 S 134 3, 162 8 S 204 4, 218 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <a class="stk dz-square stk-orange dz-cta tilt-r" href="#foundations">Back to the top</a>
+    </div>
+
+    <ul class="dz-rule-list">
+      <li class="dz-price-row"><span>Kit source</span><b style="font-size:1.1rem">~/561-design-kit/</b></li>
+      <li class="dz-price-row"><span>Proposal template</span><b style="font-size:1.1rem">proposal-starter.html</b></li>
+      <li class="dz-price-row"><span>Motion spec</span><b style="font-size:1.1rem">motion.md</b></li>
+      <li class="dz-price-row"><span>Reference render</span><b style="font-size:1.1rem">~/561-signal-report/sample-report.html</b></li>
+      <li class="dz-price-row"><span>Typekit kit</span><b style="font-size:1.1rem">vmt1ngp</b></li>
+    </ul>
+
+    <div class="sk-foot dz-foot" style="margin-top:52px">
+      <span>Brand System v2 / Approved 7/14/2026</span>
+      <a class="sk-url" href="https://561media.com">561media.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* dossier-reveal.js, verbatim from ~/561-design-kit/. The safety sweep is a
+   bug fix, not decoration: an IntersectionObserver alone strands hidden
+   sections on deep links, scrollbar jumps, and the End key. Do not remove it. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  function sweep() {
+    var limit = window.innerHeight + 200;
+    document.querySelectorAll('.reveal:not(.in)').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < limit && r.bottom > -200) { el.classList.add('in'); }
+    });
+  }
+  window.addEventListener('scroll', sweep, { passive: true });
+  window.addEventListener('resize', sweep, { passive: true });
+  setInterval(sweep, 800);
+  sweep();
+})();
+</script>
+</body>
+</html>
